@@ -13,7 +13,7 @@
 
 ## References
 
-Website: [https://access.redhat.com/documentation/en/red-hat-directory-server/] (https://access.redhat.com/documentation/en/red-hat-directory-server/)
+Website: [https://access.redhat.com/documentation/en/red-hat-directory-server/(https://access.redhat.com/documentation/en/red-hat-directory-server/)
 
 ## Installation
 
