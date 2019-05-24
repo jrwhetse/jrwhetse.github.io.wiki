@@ -351,6 +351,6 @@ Make sure Xming server is running on your GFE, then run `redhat-idm-console -a h
 
 ### Use Ansible
         
-        ansible-playbook ldap_admin_passwd.yml -i hosts-lp -e 'password=newplaintextpass' --limit=<host>
+        ansible-playbook ldap_admin_passwd.yml -i hosts -e 'password=newplaintextpass' --limit=<host>
 
 
