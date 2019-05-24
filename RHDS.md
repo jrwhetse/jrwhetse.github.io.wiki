@@ -5,11 +5,11 @@
 **Red Hat Directory Server** is a Lightweight Directory Access Protocol (LDAP)-based directory.
 
 ## Table of Contents
-* [Installation] (#installation)
-    * [Java] (#java)
-    * [RHDS] (#rhds)
-    * [XMing] (#xming)
-* [Update Directory Manager Password] (#update-directory-manager-password)
+* [Installation](#installation)
+    * [Java](#java)
+    * [RHDS](#rhds)
+    * [XMing](#xming)
+* [Update Directory Manager Password](#update-directory-manager-password)
 
 ## References
 
