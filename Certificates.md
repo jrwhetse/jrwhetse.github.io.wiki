@@ -300,6 +300,9 @@ In some cases, getting the fingerprint from a certificate can come in handy when
     openssl x509 -noout -fingerprint -in <fqdn>.crt -sha1
     SHA1 Fingerprint=F1:27:CC:F4:0E:61:42:2F:CF:7D:8E:7F:1F:34:21:36:B8:22:4E:A1
 
+## Create PFX
+    
+    openssl pkcs12 -export -out <cert_name>.pfx -inkey <key_name>.key -in <cert_name>.crt
 
 
 
