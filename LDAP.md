@@ -51,9 +51,16 @@ Test
 openssl x509 -inform der -in <file>.cer -out <file>.pem
 
 ## other commands
-openssl s_client -tls1_2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
-openssl s_client -ssl1 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
-openssl s_client -ssl2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
-openssl s_client -ssl3 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
-openssl s_client -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+    openssl s_client -tls1_2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+    openssl s_client -ssl1 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+    openssl s_client -ssl2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+    openssl s_client -ssl3 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+    openssl s_client -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
+
 
