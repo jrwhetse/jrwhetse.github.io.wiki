@@ -110,14 +110,14 @@ Outgoing SSL connections to remote servers will be presented with a certificate 
     # import trusted ca certificate into keystore (rootca, subca1)
     keytool -importcert -trustcacerts -alias <alias> -file <name>.crt -keystore <keystore>.jks [-storepass <keystore-passphrase>]
 
-# import trusted ca certificate into keystore (option 2)
-/usr/java/latest/bin/keytool -import -trustcacerts -alias <alias> -file <name>.crt -storetype jks -keystore <keystore>.jks [-storepass <keystore-passphrase>]
+    # import trusted ca certificate into keystore (option 2)
+    keytool -import -trustcacerts -alias <alias> -file <name>.crt -storetype jks -keystore <keystore>.jks [-storepass <keystore-passphrase>]
 
-# view certificate
-openssl x509 -inform pem -noout -text -in <host>.crt 
+    # view certificate
+    openssl x509 -inform pem -noout -text -in <host>.crt 
 
-# view certificate chain
-openssl crl2pkcs7 -nocrl -certfile <host>.chain.crt | openssl pkcs7 -print_certs -text
+    # view certificate chain
+    openssl crl2pkcs7 -nocrl -certfile <host>.chain.crt | openssl pkcs7 -print_certs -text
 
-# show certs and details
-openssl s_client -showcerts -connect <host>:<port>
+    # show certs and details
+    openssl s_client -showcerts -connect <host>:<port>
