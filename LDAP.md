@@ -29,16 +29,31 @@ Run the following to import the cert into the openldap certs db
        -i input          Specify the certificate file (default is stdin)
 
 
-certutil -L -d /etc/openldap/certs lists the certs in the db
+    certutil -L -d /etc/openldap/certs lists the certs in the db
 
-certutil -D -d /etc/openldap/certs -n <ca> deletes the cert
+    certutil -D -d /etc/openldap/certs -n <ca> deletes the cert
 
-certutil -H shows help
+    certutil -H shows help
 
-certutil -H -<command> shows more detailed help
+    certutil -H -<command> shows more detailed help
 
 Trust Self Signed Certificate
 
-    openssl s_client -connect <host>:636 2>&1 |sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > {certtotrust}.pem
+    openssl s_client -connect <host>:636 2>&1 |sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > <certtotrust>.pem
 
     certutil -A -d /etc/openldap/certs -n "<certtotrust>" -t CT,, -a <certtotrust>.pem
+
+Test
+
+    openssl s_client -CApath /etc/openldap/certs/ -connect <url>:636
+
+## convert CACert to PEM
+openssl x509 -inform der -in <file>.cer -out <file>.pem
+
+## other commands
+openssl s_client -tls1_2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+openssl s_client -ssl1 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+openssl s_client -ssl2 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+openssl s_client -ssl3 -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+openssl s_client -connect <fqdn>:<port> -CApath /etc/openldap/certs/
+
