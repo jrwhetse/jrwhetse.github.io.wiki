@@ -77,3 +77,47 @@ Outgoing SSL connections to remote servers will be presented with a certificate 
     # check certificate being presented
     openssl s_client -showcerts -connect {fqdn}:{port}
 
+## Notes
+
+    #####################################################################################
+    # <keystore-name>.jks
+    #####################################################################################
+
+    # export/list keystore
+    keytool -list -v -keystore <keystore-name>.jks -storepass <keystore-passphrase> -noprompt > <keystore-name>.jks.txt
+
+    # search for certificate by alias
+    keytool -list -v -keystore <keystore-name>.jks -storepass <keystore-passphrase> -noprompt | grep Alias | grep <alias>
+
+    # remove certificate by alias
+    /usr/java/latest/bin/keytool -delete -alias <alias> -keystore <keystore-name>.jks -storepass <keystore-passphrase> -noprompt
+
+    # generate p12 file
+    openssl pkcs12 -export -inkey <host>.key -in <host>.crt -out <host>.p12 [-password pass:<certificate-private-key-passphrase>]
+
+    # import p12 file into keystore
+    /usr/java/latest/bin/keytool -v -importkeystore -srckeystore <host>.p12 -srcstoretype PKCS12 -srcalias 1 [-srcstorepass <src-keystore-passphrase>] -destkeystore <keystore>.jks -deststoretype JKS -destalias <alias> [-deststorepass <dest-keystore-passphrase>]
+
+    # create certificate chain File
+    cat <host>.crt <subca>.crt <rootca>.crt > <host>.chain.crt
+
+    # create p12 certificate chain
+    openssl pkcs12 -export -inkey <host>.key -in <host>.chain.crt -out <host>.chain.p12
+
+    # import p12 certificate chain into keystore
+    keytool -v -importkeystore -srckeystore <host>.chain.p12 -srcstoretype PKCS12 -srcalias 1 [-srcstorepass <src-keystore-passphrase>] -destkeystore <keystore>.jks -deststoretype JKS -destalias <alias> [-deststorepass <dest-keystore-passphrase>]
+
+    # import trusted ca certificate into keystore (rootca, subca1)
+    keytool -importcert -trustcacerts -alias <alias> -file <name>.crt -keystore <keystore>.jks [-storepass <keystore-passphrase>]
+
+# import trusted ca certificate into keystore (option 2)
+/usr/java/latest/bin/keytool -import -trustcacerts -alias <alias> -file <name>.crt -storetype jks -keystore <keystore>.jks [-storepass <keystore-passphrase>]
+
+# view certificate
+openssl x509 -inform pem -noout -text -in <host>.crt 
+
+# view certificate chain
+openssl crl2pkcs7 -nocrl -certfile <host>.chain.crt | openssl pkcs7 -print_certs -text
+
+# show certs and details
+openssl s_client -showcerts -connect <host>:<port>
