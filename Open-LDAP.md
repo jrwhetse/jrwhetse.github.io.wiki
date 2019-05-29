@@ -63,13 +63,16 @@ Test
 
     openssl s_client -connect <fqdn>:<port> -CApath /etc/openldap/certs/
 
-# LDAP Commands
+## LDAP Commands
 
-## This will delete all users in LDAP without destroying the groups: 
+### This will delete all users in LDAP without destroying the groups: 
 
     ldapsearch -z max -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass> -b "dc=<dn>" -LL | grep "^<linestart>" | sed -e 's/^<linestart>//g' | ldapdelete -c -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass>
 
-## And importing the ldif file (after fixing the heva domain): 
+### And importing the ldif file (after fixing the heva domain): 
 
     ldapmodify -c -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass> -a -f ./<file_to_import>.ldif
 
+### LDAP Query using uid=<uid>
+
+    ldapsearch  -x -LLL -h <ldap_host> -p 389 -D "uid=<uid+dn>" -W -b <dn> -W uid=<uid>
