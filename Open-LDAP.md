@@ -48,7 +48,8 @@ Test
     openssl s_client -CApath /etc/openldap/certs/ -connect <url>:636
 
 ## convert CACert to PEM
-openssl x509 -inform der -in <file>.cer -out <file>.pem
+
+    openssl x509 -inform der -in <file>.cer -out <file>.pem
 
 ## other commands
 
@@ -62,5 +63,13 @@ openssl x509 -inform der -in <file>.cer -out <file>.pem
 
     openssl s_client -connect <fqdn>:<port> -CApath /etc/openldap/certs/
 
+# LDAP Commands
 
+## This will delete all users in LDAP without destroying the groups: 
+
+    ldapsearch -z max -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass> -b "dc=<dn>" -LL | grep "^<linestart>" | sed -e 's/^<linestart>//g' | ldapdelete -c -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass>
+
+## And importing the ldif file (after fixing the heva domain): 
+
+    ldapmodify -c -h localhost -p 389 -D "cn=<dm_user>" -w <dm_pass> -a -f ./<file_to_import>.ldif
 
