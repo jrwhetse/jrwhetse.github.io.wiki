@@ -77,13 +77,16 @@ After installing and configuring the GUI client, install TortoiseGit which integ
 
 ## Basic Commands
 
-### Intialize New Project
+### Create New Project
 
+    mkdir <project>
+    cd <project>
     git init
-    git add <file>
-    git commit -m '
+    git remote add origin https://<username|PAT>@<fqdn>/<project>.git
+    git commit -m '<comment>' .
+    git push
 
-### Clone
+### Clone Existing Project
 
 Perform a clone to retrieve a local copy of the project for modifications.
 
@@ -115,15 +118,6 @@ Perform a clone to retrieve a local copy of the project for modifications.
     # directory
     git rm -r <dir>
     git commit -m '<comment>'
-    git push
-
-### Create New Project
-
-    mkdir <project>
-    cd <project>
-    git init
-    git remote add origin https://<username|PAT>@<fqdn>/<project>.git
-    git commit -m '<comment>' .
     git push
     
 ### Add .gitkeep to add dirs to ensure empty dirs show up correctly in github
