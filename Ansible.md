@@ -8,6 +8,10 @@ Ansible is an open-source software provisioning, configuration management, and a
 
 Website: <https://www.ansible.com/>
 
+Docs: <https://docs.ansible.com/>
+
+Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_best_practices.html>
+
 ## Linux
 
 ### Installation
