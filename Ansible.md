@@ -15,25 +15,17 @@ Website: <https://www.ansible.com/>
 #### Amazon Machine Linux
 
     # enable amazon epel repository by setting enabled=1 in the epel.repo file.
-    vim /etc/yum.repos.d/epel.repo
-    
-    [epel]
-    ...
-    enabled=1
-    
+    yum-config-manager --enable epel
+    yum install -y ansible
 
+#### Redhat
 
-    # enable fedora project epel repository
+    # enable RHEL EPEL repository
     wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
     rpm -ivh epel-release-latest-7.noarch.rpm
+    yum install -y ansible
 
-
-
-
-####
-yum install ansible -y
-
-#### Setup Global Configuration Properties
+#### Configuration
 
 The User Name and Email Address values are attached to commits and are required by Git. They do not have to match anything in the remote git repository.
 
