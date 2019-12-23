@@ -6,7 +6,7 @@ Ansible is an open-source software provisioning, configuration management, and a
 
 ## References
 
-Website: <https://www.ansible.com/>(https://git-scm.com/)
+Website: <https://www.ansible.com/>
 
 ## Linux
 
