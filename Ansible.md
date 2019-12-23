@@ -30,7 +30,7 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     rm epel-release-latest-7.noarch.rpm
     yum install -y ansible
 
-#### Configuration
+### Configuration
 
 Setup SSH and turn off Strict Host Key Checking
 
@@ -40,7 +40,7 @@ Setup SSH and turn off Strict Host Key Checking
     Host *
          StrictHostKeyChecking no
     
-#### Validate Installation
+### Validate
 
 Run a simple ping test against localhost
 
