@@ -14,7 +14,7 @@ Documentation: [https://git-scm.com/doc](https://git-scm.com/doc)
 
 Downloads: [https://git-scm.com/downloads](https://git-scm.com/downloads)
 
-## RHEL7
+## Linx
 
 ### Installation
 
@@ -22,14 +22,14 @@ yum install git -y
 
 #### Setup Global Configuration Properties
 
-The User Name and Email Address values are attached to commits and are required by Git. They do not have to match anything in the remote git repository.
+As user running git, set User Name, Email Address and push.default method using the following commands.
 
     git config --global user.name "<firstname> <lastname>"
     git config --global user.email "<email_address>"
     git config --global push.default matching
     git config --global --list
     
-#### Configure git To Trust Self Signed Certificates issued by Custom CAs
+#### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
 
 As root, place file containing all custom CAs in the /etc/pki/tls/certs directory. 
 
@@ -64,7 +64,7 @@ Download and Install the latest Git Client: https://git-scm.com/download/win. Th
     git config --global push.default matching
     git config --global --list
 
-#### Configure git To Trust Self Signed Certificates issued by Custom CAs
+#### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
 
 Place Custom CA Bundle file in the $GIT_INSTALL_DIR/usr/ssl/certs directory. Append the contents of Custom CA Bundle.crt to the $GIT_INSTALL_DIR/usr/ssl/certs/ca-bundle.crt file. NOTE: This file gets updated when you update your Git client and this step will have to be redone. This is due to a bug in the Windows Git client where http.sslCAPath <dir>, which would normally read all CA's in a directory, does not work. Optionally, place the cert file in a directory outside the install dir and reference it.
 
