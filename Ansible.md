@@ -1,10 +1,8 @@
-# Ansible
-
-## Overview
+# Overview
 
 Ansible is an open-source software provisioning, configuration management, and application-deployment tool. It runs on many Unix-like systems, and can configure both Unix-like systems as well as Microsoft Windows. It includes its own declarative language to describe system configuration. [Wikipedia](https://en.wikipedia.org/wiki/Ansible_(software))
 
-## References
+# References
 
 Website: <https://www.ansible.com/>
 
@@ -12,11 +10,11 @@ Docs: <https://docs.ansible.com/>
 
 Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_best_practices.html>
 
-## Linux
+# Linux
 
-### Installation
+## Installation
 
-#### Amazon Machine Linux
+### Amazon Machine Linux
 
     # enable amazon epel repository
     yum-config-manager --enable epel
