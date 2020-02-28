@@ -29,7 +29,7 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     yum install -y python-pip
     pip install boto
 
-#### Redhat
+### Redhat
 
     # enable rhel epel repository
     wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
@@ -37,7 +37,7 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     rm epel-release-latest-7.noarch.rpm
     yum install -y ansible
 
-### Configuration
+## Configuration
 
 Setup SSH and turn off Strict Host Key Checking
 
@@ -47,7 +47,7 @@ Setup SSH and turn off Strict Host Key Checking
     Host *
          StrictHostKeyChecking no
     
-### Validate
+## Validate
 
 Run a simple ping test against localhost
 
