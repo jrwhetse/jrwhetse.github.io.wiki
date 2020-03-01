@@ -1,10 +1,8 @@
-# Git Personal Access Token
-
-## Git Repository Access
+# Git Repository Access
 
 Traditionally, interacting with a GitHub repository can be done over SSH, HTTPS, or using a Personal Access Token (PAT). The recommended approach is to use PAT and provides a unified way of access repositories regardless of where access originates. Below are instructions for creating a PAT.
 
-## Person Access Token
+# Person Access Token
 
 Create a Personal Access Token (PAT)
 
