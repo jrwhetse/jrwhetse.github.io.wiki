@@ -85,7 +85,7 @@ Create a Personal Access Token (PAT)
 1. Log in to GitHub: <https://github.com/>
 2. Top-right, under your user icon, choose Settings
 
-    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/gitwiki1.png)
+    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/git/gitwiki1.png)
 
 4. On the left frame choose, Developer Settings
 5. On the new left frame choose,  Personal access tokens
@@ -94,7 +94,7 @@ Create a Personal Access Token (PAT)
 8. Select the permissions you want to grant the token
 9. Most likely you will want all the “repo” permissions
 
-    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/gitwiki2.png)
+    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/git/gitwiki2.png)
 
 10. Scroll down and click, Generate token
 11. Save your personal token in a secure location. If you lose your token, you can generate another.
