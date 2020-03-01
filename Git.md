@@ -1,10 +1,8 @@
-# Git
-
-## Overview
+# Overview
 
 **Git** is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency
 
-## References
+# References
 
 Website: [https://git-scm.com/](https://git-scm.com/)
 
@@ -14,13 +12,13 @@ Documentation: [https://git-scm.com/doc](https://git-scm.com/doc)
 
 Downloads: [https://git-scm.com/downloads](https://git-scm.com/downloads)
 
-## Linux
+# Linux
 
-### Installation
+## Installation
 
     yum install git -y
 
-#### Setup Global Configuration Properties
+### Setup Global Configuration Properties
 
 As user running git, set User Name, Email Address and push.default method using the following commands.
 
@@ -29,7 +27,7 @@ As user running git, set User Name, Email Address and push.default method using 
     git config --global push.default matching
     git config --global --list
     
-#### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
+### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
 
 As root, place file containing all custom CAs in the /etc/pki/tls/certs directory. 
 
@@ -46,41 +44,41 @@ As root, Ensure system wide git configuration file has read access.
 
     chmod 644 /etc/gitconfig
 
-## Windows
+# Windows
 
-### Installation
+## Installation
 
 Download and Install the latest Git Client: https://git-scm.com/download/win. The installation directory will be referred to as the $GIT_INSTALL_DIR.
 
-#### Git Bash Shell
+### Git Bash Shell
 
 **Git Bash** is a command shell interface for interacting with Git. To access the shell, find Git Bash from the start menu or right mouse click any directory and select Git Bash. From here on, this will be referred to as the Git Bash Shell and it is assumed that all commands will be executed from within the Git Bash Shell.
 
-#### Set Global Configuration Properties
+### Set Global Configuration Properties
 
     git config --global user.name "<firstname> <lastname>"
     git config --global user.email "<email_address>"
     git config --global push.default matching
     git config --global --list
 
-#### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
+### Optional: Configure git To Trust Self Signed Certificates issued by Custom CAs
 
 Place Custom CA Bundle file in the $GIT_INSTALL_DIR/usr/ssl/certs directory. Append the contents of Custom CA Bundle.crt to the $GIT_INSTALL_DIR/usr/ssl/certs/ca-bundle.crt file. NOTE: This file gets updated when you update your Git client and this step will have to be redone. This is due to a bug in the Windows Git client where http.sslCAPath {dir}, which would normally read all CA's in a directory, does not work. Optionally, place the cert file in a directory outside the install dir and reference it.
 
     git config --global http.sslCAInfo $GIT_INSTALL_DIR/usr/ssl/certs/ca-bundle.crt
     git config --global --list
 
-#### TortoiseGit ####
+### TortoiseGit ####
 
 After installing and configuring the GUI client, install TortoiseGit which integrates with Windows Explorer. The right click menu options allow for quick and easy interaction with Git. See https://github.com/TortoiseGit/TortoiseGit for more information
 
-## Personal Access Token
+# Personal Access Token
 
-### Git Repository Access
+## Git Repository Access
 
 Traditionally, interacting with a GitHub repository can be done over SSH, HTTPS, or using a Personal Access Token (PAT). The recommended approach is to use PAT and provides a unified way of access repositories regardless of where access originates. Below are instructions for creating a PAT.
 
-### Person Access Token
+## Person Access Token
 
 Create a Personal Access Token (PAT)
 
@@ -105,10 +103,9 @@ This is the only chance you can use to save/copy this token
 12. Email or save the token to a file you can get to later (just you, keep it secure)
 13. Done
 
+# Commands
 
-## Basic Commands
-
-### Create New Project
+## Create New Project
 
     mkdir <project>
     cd <project>
@@ -117,17 +114,17 @@ This is the only chance you can use to save/copy this token
     git commit -m '<comment>' .
     git push
 
-### Clone Existing Project
+## Clone Existing Project
 
 Perform a clone to retrieve a local copy of the project for modifications.
 
     git clone https://<username|PAT>@<fqdn>/<project>.git
     
-### Update
+## Update
 
     git pull
 
-### Add/Edit
+## Add/Edit
 
     # file
     git add <files|*>
@@ -139,7 +136,7 @@ Perform a clone to retrieve a local copy of the project for modifications.
     git commit -m '<comment>'
     git push
     
-### Remove
+## Remove
 
     # file
     git rm <file>
@@ -151,6 +148,6 @@ Perform a clone to retrieve a local copy of the project for modifications.
     git commit -m '<comment>'
     git push
     
-### Add .gitkeep to add dirs to ensure empty dirs show up correctly in github
+## Add .gitkeep to add dirs to ensure empty dirs show up correctly in github
 
     find . -type d -empty -not -path "./.git/*" -exec touch <>/.gitkeep \;
