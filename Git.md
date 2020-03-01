@@ -85,7 +85,7 @@ Create a Personal Access Token (PAT)
 1. Log in to GitHub: <https://github.com/>
 2. Top-right, under your user icon, choose Settings
 
-    ![image](https://github.com/jrwhetse/bl-devops-ansible/blob/master/images/gitwiki1.png)
+    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/gitwiki1.png)
 
 4. On the left frame choose, Developer Settings
 5. On the new left frame choose,  Personal access tokens
@@ -94,31 +94,27 @@ Create a Personal Access Token (PAT)
 8. Select the permissions you want to grant the token
 9. Most likely you will want all the “repo” permissions
 
-    ![image](https://github.com/jrwhetse/bl-devops-ansible/blob/master/images/gitwiki2.png)
+    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/gitwiki2.png)
 
 10. Scroll down and click, Generate token
-11. !!! Very important!!!
-Make sure to copy your new personal access token now. You won’t be able to see it again!
-This is the only chance you can use to save/copy this token
-12. Email or save the token to a file you can get to later (just you, keep it secure)
-13. Done
+11. Save your personal token in a secure location. If you lose your token, you can generate another.
 
 # Commands
 
 ## Create New Project
 
-    mkdir <project>
-    cd <project>
+    mkdir {project}
+    cd {project}
     git init
-    git remote add origin https://<username|PAT>@<fqdn>/<project>.git
-    git commit -m '<comment>' .
+    git remote add origin https://[username|PAT]@{fqdn}/{project}.git
+    git commit -m '{comment}' .
     git push
 
 ## Clone Existing Project
 
 Perform a clone to retrieve a local copy of the project for modifications.
 
-    git clone https://<username|PAT>@<fqdn>/<project>.git
+    git clone https://[username|PAT]@{fqdn}/{project}.git
     
 ## Update
 
@@ -127,25 +123,25 @@ Perform a clone to retrieve a local copy of the project for modifications.
 ## Add/Edit
 
     # file
-    git add <files|*>
-    git commit -m '<comment>'
+    git add [files|*]
+    git commit -m '{comment}'
     git push
     
     # directory
-    git add -r <dir|*>
-    git commit -m '<comment>'
+    git add -r [dir|*]
+    git commit -m '{comment}'
     git push
     
 ## Remove
 
     # file
-    git rm <file>
-    git commit -m '<comment>'
+    git rm {file}
+    git commit -m '{comment}'
     git push
     
     # directory
     git rm -r <dir>
-    git commit -m '<comment>'
+    git commit -m '{comment}'
     git push
     
 ## Add .gitkeep to add dirs to ensure empty dirs show up correctly in github
