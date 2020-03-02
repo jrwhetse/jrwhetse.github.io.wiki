@@ -37,6 +37,14 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     rm epel-release-latest-7.noarch.rpm
     yum install -y ansible
 
+### Upgrades
+
+    # run the following to upgrade ansible to a newer version that what is supported by the OS
+    sudo pip install --upgrade ansible==<version>
+
+    # example
+    sudo pip install --upgrade ansible==2.9
+
 ## Configuration
 
 Setup SSH and turn off Strict Host Key Checking
