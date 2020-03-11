@@ -40,6 +40,7 @@ The following illustrates the Continuous Integration (CI) Build Pipeline. The MH
 <p align="center">
    <br><br>
    <img src="https://github.com/jrwhetse/jrwhetse.github.io/tree/master/images/cd/1_ci_build_des.png"/>
+   [!](https://github.com/jrwhetse/jrwhetse.github.io/tree/master/images/cd/1_ci_build_des.png)
    <br><br><strong>Figure 1: Continuous Integration Build Process with Catalog Update</strong>
    <br><br>
 </p>
