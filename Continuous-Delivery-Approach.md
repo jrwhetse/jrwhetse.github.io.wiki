@@ -65,7 +65,7 @@ The following diagram illustrates the Continuous Delivery (CD) build pipeline th
 
 <p align="center">
    <br><br>
-   <img src="https://github.com/jrwhetse/jrwhetse.github.io/tree/master/images/cd/2_cd_dev_des.png"/>
+   <img src="https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/cd/2_cd_dev_des.png?raw=true"/>
    <br><br><strong>Figure 2: Continuous Delivery - Development</strong>
    <br><br>
 </p>
@@ -96,7 +96,7 @@ The following diagram illustrates the flow of events overseen during the CD Rele
 
 <p align="center">
    <br><br>
-   <img src="https://github.com/jrwhetse/jrwhetse.github.io/tree/master/images/cd/3_cd_rel1_des.png"/>
+   <img src="https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/cd/3_cd_rel1_des.png?raw=true"/>
    <br><br><strong>Figure 3: Continuous Delivery Release Process</strong>
    <br><br>
 </p>
@@ -119,7 +119,7 @@ In the event that there is a need to apply a patch or hotfix to an existing rele
 
 <p align="center">
    <br><br>
-   <img src="hhttps://github.com/jrwhetse/jrwhetse.github.io/tree/master/images/cd/4_cd_rel_alt_des.png"/>
+   <img src="https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/cd/4_cd_rel_alt_des.png?raw=true"/>
    <br><br><strong>Figure 4: Continuous Delivery - Alternate Scenario</strong>
    <br><br>
 </p>
