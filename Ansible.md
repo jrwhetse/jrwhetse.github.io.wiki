@@ -22,8 +22,8 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     
     # boto related python modules are required for aws api interaction
     yum list installed | grep boto
-    python2-boto3.noarch
-    python2-botocore.noarch
+    yum install -y python2-boto3
+    yum install -y python2-botocore
 
     # amazon linux is missing boto, install using pip
     yum install -y python-pip
@@ -36,6 +36,13 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     rpm -ivh epel-release-latest-7.noarch.rpm
     rm epel-release-latest-7.noarch.rpm
     yum install -y ansible
+    yum install -y python2-boto3
+    yum install -y python2-botocore
+
+    # install boto
+    yum install -y python-pip
+    pip install boto
+
 
 ### Upgrades
 
