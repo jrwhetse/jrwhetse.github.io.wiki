@@ -17,31 +17,31 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
 ### Amazon Machine Linux
 
     # enable amazon epel repository
-    yum-config-manager --enable epel
-    yum install -y ansible
+    sudo yum-config-manager --enable epel
+    sudo yum install -y ansible
     
     # boto related python modules are required for aws api interaction
-    yum list installed | grep boto
-    yum install -y python2-boto3
-    yum install -y python2-botocore
+    sudo yum list installed | grep boto
+    sudo yum install -y python2-boto3
+    sudo yum install -y python2-botocore
 
     # amazon linux is missing boto, install using pip
-    yum install -y python-pip
-    pip install boto
+    sudo yum install -y python-pip
+    sudo pip install boto
 
 ### Redhat
 
     # enable rhel epel repository
-    wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-    rpm -ivh epel-release-latest-7.noarch.rpm
-    rm epel-release-latest-7.noarch.rpm
-    yum install -y ansible
-    yum install -y python2-boto3
-    yum install -y python2-botocore
+    sudo wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+    sudo rpm -ivh epel-release-latest-7.noarch.rpm
+    sudo rm epel-release-latest-7.noarch.rpm
+    sudo yum install -y ansible
+    sudo yum install -y python2-boto3
+    sudo yum install -y python2-botocore
 
     # install boto
-    yum install -y python-pip
-    pip install boto
+    sudo yum install -y python-pip
+    sudo pip install boto
 
 
 ### Upgrades
