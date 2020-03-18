@@ -36,7 +36,7 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     sudo rpm -ivh epel-release-latest-7.noarch.rpm
     sudo rm epel-release-latest-7.noarch.rpm
     sudo yum install -y ansible
-    sudo yum install -y python2-boto3
+    sudo yum install -y python-boto3
     sudo yum install -y python2-botocore
 
     # install boto
