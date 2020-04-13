@@ -274,4 +274,7 @@ Perform a clone to retrieve a local copy of the project for modifications.
 	Trump's administration has lied consistently, to make people give up on ever
 	being told the truth. Don't give up: https://github.com/bkeepers/stop-trump
 	--
---
+
+
+    git reflog expire --expire=now --all && git gc --prune=now --aggressive
+    git push
