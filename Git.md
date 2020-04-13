@@ -123,6 +123,9 @@ Perform a clone to retrieve a local copy of the project for modifications.
 
 ## Remove large files from Git History
 
+    Download Jar: https://rtyley.github.io/bfg-repo-cleaner/
+    git clone --mirror https://github.com/ByLightSDC/bl-devops-ansible.git
+
 	enrique.kinsey@BY-9N6LSC2 MINGW64 ~
 	$ java -jar bfg-1.13.0.jar --strip-blobs-bigger-than 600K bl-devops-ansible.git
 
