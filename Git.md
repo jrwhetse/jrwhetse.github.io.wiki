@@ -120,3 +120,156 @@ Perform a clone to retrieve a local copy of the project for modifications.
 ## Add .gitkeep to add dirs to ensure empty dirs show up correctly in github
 
     find . -type d -empty -not -path "./.git/*" -exec touch <>/.gitkeep \;
+
+## Remove large files from Git History
+
+	enrique.kinsey@BY-9N6LSC2 MINGW64 ~
+	$ java -jar bfg-1.13.0.jar --strip-blobs-bigger-than 600K bl-devops-ansible.git
+
+
+
+	Using repo : C:\Users\enrique.kinsey\bl-devops-ansible.git
+
+
+
+	Scanning packfile for large blobs: 8682
+	Scanning packfile for large blobs completed in 128 ms.
+	Found 3 blob ids for large blobs - biggest=67439361 smallest=654923
+	Total size (unpacked)=107509875
+	Found 468 objects to protect
+	Found 16 commit-pointing refs : HEAD, refs/heads/debug_jpc_rancher_install, refs/heads/feature_complete_teseted_aws_rm_playbooks, ...
+
+
+
+	Protected commits
+	-----------------
+
+
+
+	These are your protected commits, and so their contents will NOT be altered:
+
+
+
+	* commit 7a2e0202 (protected by 'HEAD') - contains 2 dirty files :
+		- roles/weblogic/files/_automation.tar.gz (639.6 KB)
+		- roles/weblogic/files/p28710923_121300_Generic.zip (37.6 MB)
+
+
+
+	WARNING: The dirty content above may be removed from other commits, but as
+	the *protected* commits still use it, it will STILL exist in your repository.
+
+
+
+	Details of protected dirty content have been recorded here :
+
+
+
+	C:\Users\enrique.kinsey\bl-devops-ansible.git.bfg-report\2020-04-13\11-44-48\protected-dirt\
+
+
+
+	If you *really* want this content gone, make a manual commit that removes it,
+	and then run the BFG on a fresh copy of your repo.
+
+
+
+
+	Cleaning
+	--------
+
+
+
+	Found 1003 commits
+	Cleaning commits:       100% (1003/1003)
+	Cleaning commits completed in 5,704 ms.
+
+
+
+	Updating 15 Refs
+	----------------
+
+
+
+		Ref                                                    Before     After
+		--------------------------------------------------------------------------
+		refs/heads/debug_jpc_rancher_install                 | 26a1be01 | dc162b4b
+		refs/heads/feature_complete_teseted_aws_rm_playbooks | 36467582 | 9844bf9c
+		refs/heads/feature_mgmt_plus_aws_remove              | df0af472 | 6993fa67
+		refs/heads/feature_terraform_mgmt                    | 4d55d83c | b8909ec2
+		refs/heads/feature_test_full_devops_provision        | 448ef305 | bea3b9dc
+		refs/heads/master                                    | 7a2e0202 | ed21c56c
+		refs/heads/rm-branch                                 | 5cfef56a | 7c487a42
+		refs/pull/2/head                                     | 8b0b0b9e | 4cddad54
+		refs/pull/4/head                                     | df0af472 | 6993fa67
+		refs/pull/5/head                                     | 448ef305 | bea3b9dc
+		refs/pull/6/head                                     | 186c687d | 35da27a1
+		refs/pull/7/head                                     | 26a1be01 | dc162b4b
+		refs/pull/8/head                                     | 09c6acca | cf6516b7
+		refs/pull/9/head                                     | 5cfef56a | 7c487a42
+		refs/tags/0.0.1                                      | ca68165b | 68229d89
+
+
+
+	Updating references:    100% (15/15)
+	...Ref update completed in 191 ms.
+
+
+
+	Commit Tree-Dirt History
+	------------------------
+
+
+
+		Earliest                                              Latest
+		|                                                          |
+		....DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+
+
+
+		D = dirty commits (file tree fixed)
+		m = modified commits (commit message or parents changed)
+		. = clean commits (no changes to file tree)
+
+
+
+								Before     After
+		-------------------------------------------
+		First modified commit | e76fb190 | 639fa6cd
+		Last dirty commit     | ecabb039 | ac26c905
+
+
+
+	Deleted files
+	-------------
+
+
+
+		Filename                                Git id
+		-----------------------------------------------------------
+		_automation.tar.gz                    | d54942e0 (639.6 KB)
+		code-server-3.0.0-linux-x86_64.tar.gz | 182d076a (64.3 MB)
+		p28710923_121300_Generic.zip          | 4de3e837 (37.6 MB)
+
+
+
+
+	In total, 2152 object ids were changed. Full details are logged here:
+
+
+
+		C:\Users\enrique.kinsey\bl-devops-ansible.git.bfg-report\2020-04-13\11-44-48
+
+
+
+	BFG run is complete! When ready, run: git reflog expire --expire=now --all && git gc --prune=now --aggressive
+
+
+
+
+	--
+	You can rewrite history in Git - don't let Trump do it for real!
+	Trump's administration has lied consistently, to make people give up on ever
+	being told the truth. Don't give up: https://github.com/bkeepers/stop-trump
+	--
+--
