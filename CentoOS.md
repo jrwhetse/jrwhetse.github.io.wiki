@@ -2,12 +2,12 @@
 
 ## Customizations
 
-### Gnome Terminal
+### Gnome Terminal (NOT A GOOD SOLUTION)
 
 Enable clipboard to behave like Putty. (Right Click copies selection into buffer)
 
     # install gpaste
-    yum install gpaste gpaste-ui gnome-shell-extension-gpaste 
+    yum install gpaste gpaste-ui gnome-shell-extension-gpaste
 
     # launch configuration tool
     gpaste-client settings
@@ -24,4 +24,4 @@ Enable clipboard to behave like Putty. (Right Click copies selection into buffer
 
 ### Visual Studio Code
 
-See VSCode Wiki
+
