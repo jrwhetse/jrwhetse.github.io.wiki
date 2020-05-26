@@ -21,15 +21,15 @@ Login to the AWS Console and select the EC2 module. Select the Instances menu li
 
 Right mouse click the volume and select Modify Volume
 
-![aws-volumes-modify1](https://www.github.com/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/images/aws-volumes-modify1.png)
+![aws-volumes-modify1](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/aws-volumes-modify1.png)
 
 In the Modify Volume screen, modify the volume size. (Note: XFS volumes can only be expanded)
 
-![aws-volumes-modify2](https://www.github.com/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/images/aws-volumes-modify2.png)
+![aws-volumes-modify2](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/images/aws-volumes-modify2.png)
 
 After making modifications to the volume, wait for the Volume State to contain a green icon, meaning the modifications to the volume size are complete.
 
-![aws-volumes-modify3](https://www.github.com/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/images/aws-volumes-modify3.png)
+![aws-volumes-modify3](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/aws-ec2-volumes/images/aws-volumes-modify3.png)
 
 Login to the instance containing the volume to be increased. There are 2 different actions that can be taken depending on if the volume is partitioned or the entire device block is managed by LVM. To determine if the disk contains a partition, run the lsblk command. If the disk contains a partition, you will see an entry under the disk with the TYPE "part". If a partition isn't used, you will see TYPE "lvm"
 
