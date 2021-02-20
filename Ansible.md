@@ -32,16 +32,34 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
 ### Redhat
 
     # enable rhel epel repository
-    sudo wget http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-    sudo rpm -ivh epel-release-latest-7.noarch.rpm
-    sudo rm epel-release-latest-7.noarch.rpm
-    sudo yum install -y ansible
-    sudo yum install -y python-boto3
-    sudo yum install -y python2-botocore
+    sudo yum install -y http://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
-    # install boto
-    sudo yum install -y python-pip
-    sudo pip install boto
+    # install ansible
+    sudo yum install -y ansible
+
+    # install python modules to interact with aws api
+    sudo yum install -y python2-pip
+    sudo yum install -y python2-botocore
+    sudo yum install -y python-boto3
+    sudo yum install -y python3-pip
+
+    # add trusted python repositories
+    sudo bash -c 'cat << EOF > /etc/pip.conf
+    [install]
+    trusted-host =
+        pypi.python.org pypi.org
+        files.pythonhosted.org
+    EOF'
+
+    # for the specified user, upgrade the pip installation to 20.3.4 (the last pip version that supports python 2)
+    sudo /usr/bin/python -m pip install --upgrade pip==20.3.4
+
+    # set versions of ansible and python modules that are known to work together
+    su - <user> -c "/usr/bin/python -m pip install --user --upgrade cryptography==2.4.2"
+    su - <user> -c "/usr/bin/python -m pip install --user --upgrade ansible==2.9.16"
+    su - <user> -c "/usr/bin/python -m pip install --user --upgrade botocore==1.15.45"
+    su - <user> -c "/usr/bin/python -m pip install --user --upgrade boto==2.49.0"
+    su - <user> -c "/usr/bin/python -m pip install --user --upgrade boto3==1.12.25"
 
 
 ### Upgrades
@@ -50,7 +68,10 @@ Best Practices: <https://docs.ansible.com/ansible/latest/user_guide/playbooks_be
     sudo pip install --upgrade ansible==<version>
 
     # example
-    sudo pip install --upgrade ansible==2.9
+    sudo pip install --upgrade ansible==2.9.16
+
+    # to install for a specific user only use the --user flag
+    sudo pip install --upgrade --user ansible==2.9.16
 
 ## Configuration
 
@@ -68,12 +89,12 @@ Run a simple ping test against localhost
 
     # check version
     ansible --version
-     ansible 2.6.20
+     ansible 2.9.16
       config file = /etc/ansible/ansible.cfg
       configured module search path = [u'/root/.ansible/plugins/modules', u'/usr/share/ansible/plugins/modules']
       ansible python module location = /usr/lib/python2.6/site-packages/ansible
       executable location = /usr/bin/ansible
-      python version = 2.6.9 (unknown, Nov  2 2017, 19:21:21) [GCC 4.8.5 20150623 (Red Hat 4.8.5-11)]
+      python version = 2.9.16 (unknown, Nov  2 2017, 19:21:21) [GCC 4.8.5 20150623 (Red Hat 4.8.5-11)]
 
     ansible localhost -m ping
 
