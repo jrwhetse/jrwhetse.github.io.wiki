@@ -89,11 +89,38 @@
 
     kubectl get nodes
     kubectl get namespaces
+
     kubectl get pods -n default
+    No resources found in kube-node-lease namespace.
+
     kubectl get pods -n nginx-ingress
+    NAME                                    READY   STATUS    RESTARTS   AGE
+    default-http-backend-65dd5949d9-h2p26   1/1     Running   0          79m
+    nginx-ingress-controller-6rnjx          1/1     Running   0          79m
+    nginx-ingress-controller-bw8b6          1/1     Running   0          79m
+    nginx-ingress-controller-qwmn2          1/1     Running   0          79m
+
     kubectl get pods -n kube-node-lease
+    No resources found in kube-node-lease namespace.
+
     kubectl get pods -n kube-public
+    No resources found in kube-node-lease namespace.
+
     kubectl get pods -n kube-system
+    NAME                                       READY   STATUS      RESTARTS   AGE
+    calico-kube-controllers-6c8ddcb6cd-5rt9f   1/1     Running     0          82m
+    canal-9zrdr                                2/2     Running     0          82m
+    canal-c9ggq                                2/2     Running     0          82m
+    canal-pzdgg                                2/2     Running     0          82m
+    coredns-669b8675c5-jsddl                   1/1     Running     0          81m
+    coredns-669b8675c5-s7wgl                   1/1     Running     0          81m
+    coredns-autoscaler-79599b9dc6-pw9c5        1/1     Running     0          81m
+    metrics-server-6cc9c79d8c-b87rt            1/1     Running     2          81m
+    rke-coredns-addon-deploy-job-t5qz5         0/1     Completed   0          82m
+    rke-ingress-controller-deploy-job-f67mx    0/1     Completed   0          81m
+    rke-metrics-addon-deploy-job-mshld         0/1     Completed   0          81m
+    rke-network-plugin-deploy-job-tkpmz        0/1     Completed   0          82m
+
 
    
 
