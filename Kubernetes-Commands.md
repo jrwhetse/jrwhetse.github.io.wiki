@@ -38,6 +38,45 @@
 
     # create cert manager crds
     kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
+    customresourcedefinition.apiextensions.k8s.io/certificaterequests.cert-manager.io created
+    customresourcedefinition.apiextensions.k8s.io/certificates.cert-manager.io created
+    customresourcedefinition.apiextensions.k8s.io/challenges.acme.cert-manager.io created
+    customresourcedefinition.apiextensions.k8s.io/clusterissuers.cert-manager.io created
+    customresourcedefinition.apiextensions.k8s.io/issuers.cert-manager.io created
+    customresourcedefinition.apiextensions.k8s.io/orders.acme.cert-manager.io created
+
+    # get cert manager crds
+    kubectl get customresourcedefinitions
+    NAME                                                  CREATED AT
+    bgpconfigurations.crd.projectcalico.org               2021-03-18T17:29:01Z
+    bgppeers.crd.projectcalico.org                        2021-03-18T17:29:01Z
+    blockaffinities.crd.projectcalico.org                 2021-03-18T17:29:01Z
+    certificaterequests.cert-manager.io                   2021-03-18T18:57:44Z
+    certificates.cert-manager.io                          2021-03-18T18:57:44Z
+    challenges.acme.cert-manager.io                       2021-03-18T18:57:44Z
+    clusterinformations.crd.projectcalico.org             2021-03-18T17:29:01Z
+    clusterissuers.cert-manager.io                        2021-03-18T18:57:44Z
+    felixconfigurations.crd.projectcalico.org             2021-03-18T17:29:01Z
+    globalnetworkpolicies.crd.projectcalico.org           2021-03-18T17:29:01Z
+    globalnetworksets.crd.projectcalico.org               2021-03-18T17:29:01Z
+    hostendpoints.crd.projectcalico.org                   2021-03-18T17:29:01Z
+    ipamblocks.crd.projectcalico.org                      2021-03-18T17:29:01Z
+    ipamconfigs.crd.projectcalico.org                     2021-03-18T17:29:01Z
+    ipamhandles.crd.projectcalico.org                     2021-03-18T17:29:01Z
+    ippools.crd.projectcalico.org                         2021-03-18T17:29:01Z
+    issuers.cert-manager.io                               2021-03-18T18:57:44Z
+    kubecontrollersconfigurations.crd.projectcalico.org   2021-03-18T17:29:02Z
+    networkpolicies.crd.projectcalico.org                 2021-03-18T17:29:02Z
+    networksets.crd.projectcalico.org                     2021-03-18T17:29:02Z
+    orders.acme.cert-manager.io                           2021-03-18T18:57:45Z
+
+    # get cert-manager crds details
+    kubectl describe customresourcedefinitions certificaterequests.cert-manager.io
+    kubectl describe customresourcedefinitions certificates.cert-manager.io
+    kubectl describe customresourcedefinitions challenges.acme.cert-manager.io
+    kubectl describe customresourcedefinitions clusterissuers.cert-manager.io
+    kubectl describe customresourcedefinitions issuers.cert-manager.io
+    kubectl describe customresourcedefinitions orders.acme.cert-manager.io
 
     # add cert-manager repository
     helm repo add jetstack https://charts.jetstack.io
