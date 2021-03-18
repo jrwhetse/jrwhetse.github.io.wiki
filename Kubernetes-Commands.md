@@ -6,6 +6,12 @@
     # optionally, kubeconfig can be passed with every command
     kubectl --kubeconfig /home/rancher/kube_config_rancher-cluster.yml <command>
 
+    # get config
+    kubectl get config
+
+    # get nodes
+    kubectl get nodes
+
     # get all namespaces
     kubectl get namespaces
 
@@ -36,6 +42,9 @@
     # add cert-manager repository
     helm repo add jetstack https://charts.jetstack.io
 
+    # check if namespace exists
+    kubectl get namespaces | grep cert-manager
+
     # create cert-manager namespace
     kubectl create namespace cert-manager
 
@@ -56,6 +65,9 @@
 
     # add cert-manager repository
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
+
+    # check if namespace exists
+    kubectl get namespaces | grep cattle-system
 
     # create rancher namespace
     kubectl create namespace cattle-system
