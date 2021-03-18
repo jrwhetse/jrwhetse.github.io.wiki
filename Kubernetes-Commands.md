@@ -85,5 +85,15 @@
     # delete rancher
     helm delete rancher -n cattle-system
 
+## Learning
+
+    kubectl get nodes
+    kubectl get namespaces
+    kubectl get pods -n default
+    kubectl get pods -n nginx-ingress
+    kubectl get pods -n kube-node-lease
+    kubectl get pods -n kube-public
+    kubectl get pods -n kube-system
+
    
 
