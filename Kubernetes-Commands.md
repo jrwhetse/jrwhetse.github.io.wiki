@@ -100,7 +100,7 @@
     # get list of resources
     kubectl api-resources
 
-# Rancher
+## Rancher
 
     # add cert-manager repository
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
