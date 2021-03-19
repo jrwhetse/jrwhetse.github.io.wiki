@@ -54,8 +54,8 @@
     customresourcedefinition.apiextensions.k8s.io/issuers.cert-manager.io created
     customresourcedefinition.apiextensions.k8s.io/orders.acme.cert-manager.io created
 
-    # get cert manager crds
-    kubectl get customresourcedefinitions**
+    # get cert-manager crds
+    kubectl get customresourcedefinitions | grep cert-manager
     NAME                                                  CREATED AT
     bgpconfigurations.crd.projectcalico.org               2021-03-18T17:29:01Z
     bgppeers.crd.projectcalico.org                        2021-03-18T17:29:01Z
