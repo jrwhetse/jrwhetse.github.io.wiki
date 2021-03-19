@@ -128,6 +128,37 @@
     # delete rancher
     helm delete rancher -n cattle-system
 
+    # delete namespaces
+    kubectl delete namespace cattle-system
+    kubectl get namespace cattle-system -o json > cattle-system.json
+    vim cattle-system.json
+    kubectl replace --raw "/api/v1/namespaces/cattle-system/finalize" -f ./cattle-system.json
+
+    kubectl delete namespace cattle-system-data
+    kubectl get namespace cattle-system-data -o json > cattle-system-data.json
+    vim cattle-system-data.json
+    kubectl replace --raw "/api/v1/namespaces/cattle-system-data/finalize" -f ./cattle-system-data.json
+
+    kubectl delete namespace cattle-system-nt
+    kubectl get namespace cattle-system-nt -o json > cattle-system-nt.json
+    vim cattle-system-nt.json
+    kubectl replace --raw "/api/v1/namespaces/cattle-system-nt/finalize" -f ./cattle-system-nt.json
+
+    kubectl delete namespace local
+    kubectl get namespace local -o json > local.json
+    vim local.json
+    kubectl replace --raw "/api/v1/namespaces/local/finalize" -f ./local.json
+
+    kubectl delete namespace p-xxxx
+    kubectl get namespace p-xxxx -o json > p-xxxx.json
+    vim p-xxxx.json
+    kubectl replace --raw "/api/v1/namespaces/p-xxxx/finalize" -f ./p-xxxx.json
+
+    kubectl delete namespace rancher-operator-system
+    kubectl get namespace rancher-operator-system -o json > rancher-operator-system.json
+    vim rancher-operator-system.json
+    kubectl replace --raw "/api/v1/namespaces/rancher-operator-system/finalize" -f ./rancher-operator-system.json
+
 ## Learning
 
     kubectl get nodes
