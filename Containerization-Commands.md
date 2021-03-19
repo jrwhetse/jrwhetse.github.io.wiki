@@ -1,3 +1,11 @@
+## RKE
+
+    # cluster up
+    rke up --config /home/rancher/rancher-cluster.yml
+
+    # cluster remove
+    rke remove --config /home/rancher/rancher-cluster.yml
+
 ## Kubernetes Commands
 
     # set kubeconfig
@@ -30,7 +38,7 @@
     helm list -n <namespace>
 
     # helm delete chart
-    helm delete <chart> -n <namespace>
+    helm uninstall <chart> -n <namespace>
 
 ## Cert Manager
 
@@ -100,6 +108,9 @@
 
     # get list of resources
     kubectl api-resources
+
+    # remove cert manager
+    helm uninstall cert-manager -n cert-manager
 
 ## Rancher
 
