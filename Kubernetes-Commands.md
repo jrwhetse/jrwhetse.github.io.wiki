@@ -79,14 +79,14 @@
     kubectl describe customresourcedefinitions issuers.cert-manager.io
     kubectl describe customresourcedefinitions orders.acme.cert-manager.io
 
-    # add cert-manager repository
-    helm repo add jetstack https://charts.jetstack.io
-
     # check if namespace exists
     kubectl get namespaces | grep cert-manager
 
     # create cert-manager namespace
     kubectl create namespace cert-manager
+
+    # add cert-manager repository
+    helm repo add jetstack https://charts.jetstack.io
 
     # install cert-manager
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0
