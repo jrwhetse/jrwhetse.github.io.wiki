@@ -103,14 +103,14 @@
 
 ## Rancher
 
-    # add cert-manager repository
-    helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
-
     # check if namespace exists
     kubectl get namespaces | grep cattle-system
 
     # create rancher namespace
     kubectl create namespace cattle-system
+
+    # add cert-manager repository
+    helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
 
     # install rancher chart
     helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' 
