@@ -122,6 +122,9 @@
     # get cattle-system pods
     kubectl get pods -n cattle-system
 
+    # look at logs
+    kubectl logs -f <rancher_workload_id>  <rancher | rancher-audit-log> -n cattle-system
+
     # delete rancher
     helm delete rancher -n cattle-system
 
@@ -235,3 +238,30 @@
     storageclasses                    sc           storage.k8s.io/v1                      false        StorageClass
     volumeattachments                              storage.k8s.io/v1                      false        VolumeAttachment   
 
+    # Remove namespaces that get stuck in terminating state
+    kubectl get namespace logging -o json > logging.json
+    
+    # open logging.json and remove kubernetes from finalizers
+    {
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "creationTimestamp": "2019-05-14T13:55:20Z",
+        "labels": {
+            "name": "logging"
+        },
+        "name": "logging",
+        "resourceVersion": "29571918",
+        "selfLink": "/api/v1/namespaces/logging",
+        "uid": "e9516a8b-764f-11e9-9621-0a9c41ba9af6"
+    },
+    "spec": {
+        "finalizers": [
+        ]
+    },
+    "status": {
+        "phase": "Terminating"
+    }
+
+    # replace logging descriptor
+    kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
