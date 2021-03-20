@@ -1,3 +1,8 @@
+## Docker
+
+    # clear iptables
+    iptables --flush; iptables -tnat --flush; systemctl restart docker
+
 ## RKE
 
     # cluster up
@@ -39,6 +44,12 @@
 
     # helm delete chart
     helm uninstall <chart> -n <namespace>
+
+    # show labels
+    kubectl get pods -A --show-labels
+
+    # delete multiple containers by label
+    kubectl delete pod -n cattle-system label=<label>
 
 ## Cert Manager
 
@@ -109,8 +120,12 @@
     # get list of resources
     kubectl api-resources
 
+    # remove cert-manager pods by label
+    kubectl delete pod -n cert-manager label=app.kubernetes.io/instance=cert-manager
+
     # remove cert manager
     helm uninstall cert-manager -n cert-manager
+
 
 ## Rancher
 
@@ -135,6 +150,9 @@
 
     # look at logs
     kubectl logs -f <rancher_workload_id>  <rancher | rancher-audit-log> -n cattle-system
+
+    # remove rancher pods by label
+    kubectl delete pod -n cert-manager label=rancher
 
     # delete rancher
     helm delete rancher -n cattle-system
@@ -169,6 +187,8 @@
     kubectl get namespace rancher-operator-system -o json > rancher-operator-system.json
     vim rancher-operator-system.json
     kubectl replace --raw "/api/v1/namespaces/rancher-operator-system/finalize" -f ./rancher-operator-system.json
+
+
 
 ## Learning
 
