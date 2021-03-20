@@ -1,9 +1,22 @@
+# Kubernetes Cheat Sheet
+
 ## Docker
+
+    # docker versions
+    docker --version
+    Docker version 19.03.6-ce, build 369ce74
+
+    # docker list containers
+    docker ps
 
     # clear iptables
     iptables --flush; iptables -tnat --flush; systemctl restart docker
 
 ## RKE
+
+    # rke versions
+    rke --version
+    rke version v1.2.4
 
     # cluster up
     rke up --config /home/rancher/rancher-cluster.yml
@@ -11,7 +24,32 @@
     # cluster remove
     rke remove --config /home/rancher/rancher-cluster.yml
 
+## Helm Commands
+
+    # version
+    helm version
+    version.BuildInfo{Version:"v3.3.1", GitCommit:"249e5215cde0c3fa72e27eb7a30e8d55c9696144", GitTreeState:"clean", GoVersion:"go1.14.7"}
+
+    # add catalog
+    helm repo add <repo_name> <url>
+
+    # get deployed charts
+    helm list -n <namespace>
+
+    # deploy chart
+    helm install <chart> <chart_id> -n <namespace> --version <version>
+
+    # delete chart
+    helm uninstall <chart> -n <namespace>
+
 ## Kubernetes Commands
+
+    # version
+    kubectl version
+    Client Version: version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.2", GitCommit:"f5743093fd1c663cb0cbc89748f730662345d44d", 
+    GitTreeState:"clean", BuildDate:"2020-09-16T13:41:02Z", GoVersion:"go1.15", Compiler:"gc", Platform:"linux/amd64"}
+    Server Version: version.Info{Major:"1", Minor:"19", GitVersion:"v1.19.6", GitCommit:"fbf646b339dc52336b55d8ec85c181981b86331a", 
+    GitTreeState:"clean", BuildDate:"2020-12-18T12:01:36Z", GoVersion:"go1.15.5", Compiler:"gc", Platform:"linux/amd64"}
 
     # set kubeconfig
     export KUBECONFIG=/home/rancher/kube_config_rancher-cluster.yml
@@ -38,12 +76,6 @@
 
     # get logs
     kubectl logs <containerid> -n <namespace>
-
-    # get deployed charts
-    helm list -n <namespace>
-
-    # helm delete chart
-    helm uninstall <chart> -n <namespace>
 
     # show labels
     kubectl get pods -A --show-labels
