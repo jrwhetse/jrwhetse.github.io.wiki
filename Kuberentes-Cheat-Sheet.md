@@ -366,6 +366,7 @@
 ## Rancher 2.4.8
 
     # install
+    docker kill $(docker ps -q) delete all stopped containers with docker rm $(docker ps -a -q)
     sudo wget https://github.com/rancher/rke/releases/download/v1.1.10/rke_linux-amd64 -O /usr/local/bin/rke
     rke up --config ./rancher-cluster.yml
 
@@ -381,4 +382,5 @@
     helm delete cert-manager -n cert-manager
     kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     rke remove --config ./rancher-cluster.yml
+    docker kill $(docker ps -q) delete all stopped containers with docker rm $(docker ps -a -q)
     
