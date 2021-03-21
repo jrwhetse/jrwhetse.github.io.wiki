@@ -366,7 +366,7 @@
 ## Rancher 2.4.8
 
     # install
-    wget https://github.com/rancher/rke/releases/download/v1.1.10/rke_linux-amd64 -O /usr/local/bin/rke
+    sudo wget https://github.com/rancher/rke/releases/download/v1.1.10/rke_linux-amd64 -O /usr/local/bin/rke
     rke up --config ./rancher-cluster.yml
 
     kubectl create namespace cert-manager
