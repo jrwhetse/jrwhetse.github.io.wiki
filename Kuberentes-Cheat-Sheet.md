@@ -372,7 +372,8 @@
 
     # cert-manager
     kubectl create namespace cert-manager
-    helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0 --wait
+    kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
+    helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0 --set --installCRDS=true  --wait
     helm delete cert-manager -n cert-manager 
 
     # rancher
