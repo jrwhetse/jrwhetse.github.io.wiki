@@ -34,6 +34,7 @@
     helm repo add <repo_name> <url>
 
     # get deployed charts
+    helm list -A
     helm list -n <namespace>
 
     # deploy chart
@@ -359,3 +360,24 @@
 
     # replace logging descriptor
     kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
+
+## 03/21/2021
+
+    # install rke 
+    wget https://github.com/rancher/rke/releases/download/v1.1.10/rke_linux-amd64 -O /usr/local/bin/rke
+    
+    # configure rke
+    rke up --config ./rancher-cluster.yml
+    rke remove --config ./rancher-cluster.yml
+
+    # cert-manager
+    kubectl create namespace cert-manager
+    helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0 --wait
+    helm delete cert-manager -n cert-manager 
+
+    # rancher
+    kubectl create namespace cattle-system
+    helm --kubeconfig /home/rancher/kube_config_rancher-cluster.yml install rancher rancher-stable/rancher --version 2.5.5 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw2-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
+
+    
+    
