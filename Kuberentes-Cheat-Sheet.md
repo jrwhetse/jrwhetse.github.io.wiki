@@ -391,7 +391,7 @@
     sudo wget https://github.com/rancher/rke/releases/download/v1.1.10/rke_linux-amd64 -O /usr/local/bin/rke
 
     # configure rke cluster (run on primary node)
-    rke up --config ./rancher-cluster.yml
+    rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
     kubectl create namespace cert-manager
@@ -429,7 +429,7 @@
     sudo wget https://github.com/rancher/rke/releases/download/v1.2.6/rke_linux-amd64 -O /usr/local/bin/rke
 
     # configure rke cluster (run on primary node)
-    rke up --config ./rancher-cluster.yml
+    rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
     kubectl create namespace cert-manager
