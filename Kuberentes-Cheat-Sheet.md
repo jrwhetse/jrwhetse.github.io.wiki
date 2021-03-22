@@ -2,8 +2,7 @@
 
 ## kail
 
-    # website
-    https://github.com/boz/kail
+https://github.com/boz/kail
 
     # install
     yum install go -y
