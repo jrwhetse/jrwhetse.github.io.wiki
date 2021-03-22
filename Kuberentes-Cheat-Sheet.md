@@ -395,7 +395,6 @@
 
     # install cert-manager (run on primary node)
     kubectl create namespace cert-manager
-    kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     kubectl --kubeconfig /home/rancher/kube_config_rancher-cluster.yml apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     helm --kubeconfig /home/rancher/kube_config_rancher-cluster.yml repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v0.15.0
@@ -433,8 +432,7 @@
 
     # install cert-manager (run on primary node)
     kubectl create namespace cert-manager
-    kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
-    kubectl --kubeconfig /home/rancher/kube_config_rancher-cluster.yml apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.1.0/cert-manager.crds.yaml
+    kubectl --kubeconfig /home/rancher/kube_config_rancher-cluster.yml apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
     helm --kubeconfig /home/rancher/kube_config_rancher-cluster.yml repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0
     kubectl rollout status deploy/cert-manager -n cert-manager
