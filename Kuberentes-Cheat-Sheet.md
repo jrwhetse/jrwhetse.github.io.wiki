@@ -10,6 +10,8 @@ https://github.com/boz/kail
     
 ## Docker
 
+https://docs.docker.com/engine/release-notes/
+
     # docker versions
     docker --version
     Docker version 19.03.6-ce, build 369ce74
@@ -22,6 +24,8 @@ https://github.com/boz/kail
 
 ## RKE
 
+https://github.com/rancher/rke/releases
+
     # rke versions
     rke --version
     rke version v1.2.4
@@ -33,6 +37,8 @@ https://github.com/boz/kail
     rke remove --config /home/rancher/rancher-cluster.yml
 
 ## Helm Commands
+
+https://github.com/helm/helm/releases
 
     # version
     helm version
@@ -51,7 +57,9 @@ https://github.com/boz/kail
     # delete chart
     helm uninstall <chart> -n <namespace>
 
-## Kubernetes Commands
+## Kubernetes
+
+https://github.com/kubernetes/kubernetes/releases
 
     # version
     kubectl version
@@ -93,6 +101,8 @@ https://github.com/boz/kail
     kubectl delete pod -n cattle-system label=<label>
 
 ## Cert Manager
+
+https://github.com/jetstack/cert-manager/releases
 
     # delete cert manager crds
     kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
@@ -169,6 +179,8 @@ https://github.com/boz/kail
 
 
 ## Rancher
+
+https://github.com/rancher/rancher/releases
 
     # check if namespace exists
     kubectl get namespaces | grep cattle-system
