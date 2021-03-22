@@ -1,5 +1,14 @@
 # Kubernetes Cheat Sheet
 
+## kail
+
+    # website
+    https://github.com/boz/kail
+
+    # install
+    yum install go -y
+    bash <( curl -sfL https://raw.githubusercontent.com/boz/kail/master/godownloader.sh) -b "$GOPATH/bin"
+    
 ## Docker
 
     # docker versions
@@ -360,12 +369,6 @@
 
     # replace logging descriptor
     kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
-
-## kail
- 
-    # install
-    yum install go -y
-    bash <( curl -sfL https://raw.githubusercontent.com/boz/kail/master/godownloader.sh) -b "$GOPATH/bin"
 
 ## 03/21/2021
 
