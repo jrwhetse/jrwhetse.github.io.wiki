@@ -451,7 +451,7 @@
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
     kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.1.0/cert-manager.crds.yaml
-    rke remove --config /homr/rancher/rancher-cluster.yml
+    rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
     docker kill $(docker ps -q) delete all stopped containers with docker rm $(docker ps -a -q)
