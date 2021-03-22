@@ -646,9 +646,11 @@ https://github.com/rancher/rancher/releases
     
     # re-installed rancher
     helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw2-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
+    kubectl rollout status deploy/rancher -n cattle-system
 
     # flushed iptables
     sudo iptables --flush && sudo iptables -tnat --flush && sudo systemctl restart docker.service
+    kail --ns=cattle-system --ns=cert-manager
 
     
 
