@@ -1,6 +1,6 @@
 # Kubernetes Cheat Sheet
 
-## kail
+## Kail - Kubernetes Tail
 
 https://github.com/boz/kail
 
