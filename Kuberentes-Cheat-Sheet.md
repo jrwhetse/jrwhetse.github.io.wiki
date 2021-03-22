@@ -567,7 +567,7 @@ https://github.com/rancher/rancher/releases
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
-## Rancher 2.5.5 - RKE 1.2.4 - Cert-Manager 1.0.4 
+## Rancher 2.5.7 - RKE 1.2.4 - Cert-Manager 1.0.4 
 
 ### Remove
 
@@ -604,14 +604,14 @@ https://github.com/rancher/rancher/releases
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
-## Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 0.15.0 (This worked with hackery?)
+## Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 1.0.4 (This worked with hackery?)
 
 ### Remove
 
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
-    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.0.4/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -629,10 +629,10 @@ https://github.com/rancher/rancher/releases
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
-    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v01.0.4/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
-    helm --kubeconfig /home/rancher/kube_config_rancher-cluster.yml install cert-manager jetstack/cert-manager -n cert-manager --version v0.15.0
+    helm --kubeconfig /home/rancher/kube_config_rancher-cluster.yml install cert-manager jetstack/cert-manager -n cert-manager --version v1.0.4
     kubectl rollout status deploy/cert-manager -n cert-manager
 
     # install rancher (run on primary node)
