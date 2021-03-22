@@ -648,7 +648,7 @@ https://github.com/rancher/rancher/releases
     helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw2-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
 
     # flushed iptables
-    sudo iptables --flush && sudo iptables -tnat --flush && systemctl restart docker.service
+    sudo iptables --flush && sudo iptables -tnat --flush && sudo systemctl restart docker.service
 
     
 
