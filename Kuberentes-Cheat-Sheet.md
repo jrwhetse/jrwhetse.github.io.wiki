@@ -413,6 +413,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -448,6 +449,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.1.0/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -465,6 +467,7 @@
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.1.0/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.1.0
@@ -483,6 +486,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.0.0/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -506,6 +510,7 @@
     kubectl rollout status deploy/cert-manager -n cert-manager
 
     # install rancher (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.0.0/cert-manager.crds.yaml
     kubectl create namespace cattle-system
     helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw2-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
     kubectl rollout status deploy/rancher -n cattle-system
@@ -518,6 +523,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v0.16.0/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -535,6 +541,7 @@
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v0.16.0/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v0.16.0
@@ -553,6 +560,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v1.0.4/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -570,6 +578,7 @@
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.0.4/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.0.4
@@ -588,6 +597,7 @@
     # delete rancher, cert-manager, rke (run on primary node)
     helm delete rancher -n cattle-system
     helm delete cert-manager -n cert-manager
+    kubectl delete -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     rke remove --config /home/rancher/rancher-cluster.yml
 
     # remove docker containers (run on all nodes)
@@ -605,6 +615,7 @@
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v0.15.0
