@@ -567,7 +567,7 @@ https://github.com/rancher/rancher/releases
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
-## Rancher 2.5.5 - RKE 1.2.4 - Cert-Manager 1.0.4 (this worked with hackery?)
+## Rancher 2.5.5 - RKE 1.2.4 - Cert-Manager 1.0.4 
 
 ### Remove
 
@@ -604,7 +604,7 @@ https://github.com/rancher/rancher/releases
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
-## Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 0.15.0
+## Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 0.15.0 (This worked with hackery?)
 
 ### Remove
 
