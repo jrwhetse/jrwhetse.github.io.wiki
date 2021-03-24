@@ -93,6 +93,7 @@ https://github.com/kubernetes/kubernetes/releases
     kubectl get pods --all-namespaces
     kubectl get pods -A
     kubectl get pods -n <namespace>
+    kubectl get pods -A -o -wide
 
     # get logs
     kubectl logs <containerid> -n <namespace>
