@@ -30,6 +30,12 @@ https://github.com/rancher/rke/releases
     rke --version
     rke version v1.2.4
 
+    # generate empty config
+    rke config --empty --name cluster.yml
+
+    # print config
+    rke config -config /home/rancher/rancher-cluster.yml --print
+
     # cluster up
     rke up --config /home/rancher/rancher-cluster.yml
 
