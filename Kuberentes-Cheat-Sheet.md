@@ -445,6 +445,7 @@ https://github.com/rancher/rancher/releases
     rke up --config /home/rancher/rancher-cluster.yml
 
     # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.2.0/cert-manager.crds.yaml
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.2.0 
