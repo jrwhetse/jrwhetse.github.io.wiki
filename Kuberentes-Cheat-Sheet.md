@@ -161,6 +161,16 @@ https://github.com/jetstack/cert-manager/releases
 
     # create cert-manager namespace
     kubectl create namespace cert-manager
+cattle-system   helm-operation-6v2md                       0/2     Completed   0          22m
+cattle-system   helm-operation-8z6dr                       0/2     Completed   0          6m50s
+cattle-system   helm-operation-b8jtt                       0/2     Completed   0          7m3s
+cattle-system   helm-operation-chvs9                       0/2     Completed   0          23m
+cattle-system   helm-operation-hkdhv                       0/2     Completed   0          22m
+cattle-system   helm-operation-jzhhr                       0/2     Completed   0          6m18s
+cattle-system   helm-operation-q2hkw                       0/2     Completed   0          23m
+cattle-system   helm-operation-q4z6m                       0/2     Completed   0          6m30s
+cattle-system   helm-operation-srbrb                       0/2     Completed   0          7m14s
+cattle-system   helm-operation-sz4wf                       0/2     Completed   0          23m
 
     # add cert-manager repository
     helm repo add jetstack https://charts.jetstack.io
@@ -463,7 +473,7 @@ https://github.com/rancher/rancher/releases
     # install rancher (run on primary node)
     kubectl create namespace cattle-system
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
-    helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw3-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
+    helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
