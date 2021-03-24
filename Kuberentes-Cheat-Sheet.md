@@ -103,6 +103,9 @@ https://github.com/kubernetes/kubernetes/releases
     # delete multiple containers by label
     kubectl delete pod -n cattle-system label=<label>
 
+    # load docker image into kubernetes (runs nslookup)
+    kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 -- nslookup kubernetes.default
+
 ## Cert Manager
 
 https://github.com/jetstack/cert-manager/releases
