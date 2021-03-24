@@ -247,7 +247,8 @@ https://github.com/rancher/rancher/releases
     vim rancher-operator-system.json
     kubectl replace --raw "/api/v1/namespaces/rancher-operator-system/finalize" -f ./rancher-operator-system.json
 
-
+    # run a container (debug)
+    kubectl run -it --rm --restart=Never kitchensink --image=markeijsermans/debug:latest --
 
 ## Learning
 
