@@ -307,7 +307,7 @@ https://github.com/rancher/rancher/releases
     kubectl create namespace cattle-system
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
     helm repo update
-    helm install rancher rancher-stable/rancher --version 2.4.8 --set auditLog.level=1 --set hostname=rancher-ha-jw3-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
+    helm install rancher rancher-stable/rancher --version 2.4.8 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
@@ -348,7 +348,7 @@ https://github.com/rancher/rancher/releases
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
     helm repo update  --set letsEncrypt.environment=staging 
 
-    helm install rancher rancher-stable/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com  --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
+    helm install rancher rancher-stable/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
