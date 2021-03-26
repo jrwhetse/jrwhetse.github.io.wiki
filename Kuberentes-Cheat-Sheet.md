@@ -1,6 +1,6 @@
 # Kubernetes Cheat Sheet
 
-- [Kubernetes Cheat Sheet](#kubernetes-cheat-sheet)
+[Kubernetes Cheat Sheet](#kubernetes-cheat-sheet)
   * [Kail - Kubernetes Tail](#kail---kubernetes-tail)
   * [Docker](#docker)
   * [RKE](#rke)
