@@ -42,6 +42,9 @@ https://github.com/rancher/rke/releases
     # rke print system images
     rke config --system-images
 
+    # rke list versions
+    rke config --list-version --all
+
 ## Helm Commands
 
 https://github.com/helm/helm/releases
