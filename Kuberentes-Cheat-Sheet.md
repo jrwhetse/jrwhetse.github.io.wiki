@@ -391,6 +391,8 @@ It's all about Kubernetes version....
     # bring up UI
     https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
 
+### Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 1.0.4
+
     # update rancher-cluster.yml file and set kuberentes_version = rancher
     kubernetes_version: v1.18.16-rancher1-1
 
@@ -417,7 +419,9 @@ It's all about Kubernetes version....
     # bring up UI
     https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
 
+### Rancher 2.4.15 - RKE 1.1.15 - Cert-Manager 1.2.0
 
+untested
 
 
 
