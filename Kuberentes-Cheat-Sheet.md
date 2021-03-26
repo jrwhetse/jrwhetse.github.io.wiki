@@ -1,5 +1,3 @@
-# Kubernetes Cheat Sheet
-
 [Kubernetes Cheat Sheet](#kubernetes-cheat-sheet)
   * [Kail - Kubernetes Tail](#kail---kubernetes-tail)
   * [Docker](#docker)
@@ -14,6 +12,8 @@
   * [Learning](#learning)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+# Kubernetes Cheat Sheet
 
 ## Kail - Kubernetes Tail
 
