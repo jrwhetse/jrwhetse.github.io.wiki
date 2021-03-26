@@ -110,8 +110,9 @@ https://github.com/kubernetes/kubernetes/releases
     # show labels
     kubectl get pods -A --show-labels
 
-    # delete multiple containers by label
+    # delete multiple containers
     kubectl delete pod -n cattle-system label=<label>
+    kubectl delete pods -n cattle-system --all
 
     # load docker image into kubernetes (runs nslookup)
     kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 -- nslookup kubernetes.default
