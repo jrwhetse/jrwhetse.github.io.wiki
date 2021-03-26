@@ -497,3 +497,46 @@ https://github.com/rancher/rancher/releases
     # helm upgrade --install rancher rancher-latest/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com  --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system    
 
     
+## How to Upgrade from 2.4.8 to 2.4.15 to 2.5.7
+
+It's all about Kubernetes version....
+
+### Rancher 2.4.15 - RKE 1.1.15 - Cert-Manager 1.0.4
+
+    # rke 1.1.15 uses v1.18.16 of kuberentes by default.
+
+    # install rke (run on all nodes)
+    sudo wget https://github.com/rancher/rke/releases/download/v1.1.15/rke_linux-amd64 -O /usr/local/bin/rke
+
+    # configure rke cluster (run on primary node)
+    rke up --config /home/rancher/rancher-cluster.yml
+
+    # delete cert-manager  (run on primary node)
+    helm delete cert-manager -n cert-manager
+
+    # install cert-manager (run on primary node)
+    kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v1.0.4/cert-manager.crds.yaml
+    helm repo add jetstack https://charts.jetstack.io
+    help repo update
+    helm install cert-manager jetstack/cert-manager --version v1.0.4 -n cert-manager
+    kubectl rollout status deploy/cert-manager -n cert-manager
+
+    # install rancher (run on primary node)
+    helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
+    helm repo update
+    helm install rancher rancher-stable/rancher --version 2.4.15 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
+    kubectl rollout status deploy/rancher -n cattle-system
+    kail --ns=cattle-system --ns=cert-manager
+
+    # bring up UI
+    https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
+
+    # update rancher-cluster.yml file and set kuberentes_version = rancher
+    kubernetes_version: v1.18.16-rancher1-1
+
+    # install rke (run on all nodes)
+    sudo wget https://github.com/rancher/rke/releases/download/v1.2.6/rke_linux-amd64 -O /usr/local/bin/rke
+
+    # configure rke cluster (run on primary node)
+    rke up --config /home/rancher/rancher-cluster.yml
+
