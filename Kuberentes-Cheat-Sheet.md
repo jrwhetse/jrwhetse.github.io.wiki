@@ -540,3 +540,20 @@ It's all about Kubernetes version....
     # configure rke cluster (run on primary node)
     rke up --config /home/rancher/rancher-cluster.yml
 
+    # rke print system images
+    rke config --system-images
+
+    # rke list versions
+    rke config --list-version --all
+
+    # update
+    helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
+    helm repo update
+    helm upgrade --install rancher rancher-latest/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system  
+
+    # watch pods
+    watch -n 2 kubectl get pods -A
+
+    # bring up UI
+    https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
+
