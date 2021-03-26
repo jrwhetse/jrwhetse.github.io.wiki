@@ -39,6 +39,9 @@ https://github.com/rancher/rke/releases
     # cluster remove
     rke remove --config /home/rancher/rancher-cluster.yml
 
+    # rke print system images
+    rke config --system-images
+
 ## Helm Commands
 
 https://github.com/helm/helm/releases
