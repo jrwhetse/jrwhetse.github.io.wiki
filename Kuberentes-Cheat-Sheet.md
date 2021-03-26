@@ -271,146 +271,6 @@ https://github.com/rancher/rancher/releases
     # run a container (debug)
     kubectl run -it --rm --restart=Never kitchensink --image=markeijsermans/debug:latest --
 
-## Learning
-
-    kubectl get nodes
-    kubectl get namespaces
-
-    kubectl get pods -n default
-    No resources found in kube-node-lease namespace.
-
-    kubectl get pods -n nginx-ingress
-    NAME                                    READY   STATUS    RESTARTS   AGE
-    default-http-backend-65dd5949d9-h2p26   1/1     Running   0          79m
-    nginx-ingress-controller-6rnjx          1/1     Running   0          79m
-    nginx-ingress-controller-bw8b6          1/1     Running   0          79m
-    nginx-ingress-controller-qwmn2          1/1     Running   0          79m
-
-    kubectl get pods -n kube-node-lease
-    No resources found in kube-node-lease namespace.
-
-    kubectl get pods -n kube-public
-    No resources found in kube-node-lease namespace.
-
-    kubectl get pods -n kube-system
-    NAME                                       READY   STATUS      RESTARTS   AGE
-    calico-kube-controllers-6c8ddcb6cd-5rt9f   1/1     Running     0          82m
-    canal-9zrdr                                2/2     Running     0          82m
-    canal-c9ggq                                2/2     Running     0          82m
-    canal-pzdgg                                2/2     Running     0          82m
-    coredns-669b8675c5-jsddl                   1/1     Running     0          81m
-    coredns-669b8675c5-s7wgl                   1/1     Running     0          81m
-    coredns-autoscaler-79599b9dc6-pw9c5        1/1     Running     0          81m
-    metrics-server-6cc9c79d8c-b87rt            1/1     Running     2          81m
-    rke-coredns-addon-deploy-job-t5qz5         0/1     Completed   0          82m
-    rke-ingress-controller-deploy-job-f67mx    0/1     Completed   0          81m
-    rke-metrics-addon-deploy-job-mshld         0/1     Completed   0          81m
-    rke-network-plugin-deploy-job-tkpmz        0/1     Completed   0          82m
-
-    kubectl api-resources
-    NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
-    bindings                                       v1                                     true         Binding
-    componentstatuses                 cs           v1                                     false        ComponentStatus
-    configmaps                        cm           v1                                     true         ConfigMap
-    endpoints                         ep           v1                                     true         Endpoints
-    events                            ev           v1                                     true         Event
-    limitranges                       limits       v1                                     true         LimitRange
-    namespaces                        ns           v1                                     false        Namespace
-    nodes                             no           v1                                     false        Node
-    persistentvolumeclaims            pvc          v1                                     true         PersistentVolumeClaim
-    persistentvolumes                 pv           v1                                     false        PersistentVolume
-    pods                              po           v1                                     true         Pod
-    podtemplates                                   v1                                     true         PodTemplate
-    replicationcontrollers            rc           v1                                     true         ReplicationController
-    resourcequotas                    quota        v1                                     true         ResourceQuota
-    secrets                                        v1                                     true         Secret
-    serviceaccounts                   sa           v1                                     true         ServiceAccount
-    services                          svc          v1                                     true         Service
-    mutatingwebhookconfigurations                  admissionregistration.k8s.io/v1        false        MutatingWebhookConfiguration
-    validatingwebhookconfigurations                admissionregistration.k8s.io/v1        false        ValidatingWebhookConfiguration
-    customresourcedefinitions         crd,crds     apiextensions.k8s.io/v1                false        CustomResourceDefinition
-    apiservices                                    apiregistration.k8s.io/v1              false        APIService
-    controllerrevisions                            apps/v1                                true         ControllerRevision
-    daemonsets                        ds           apps/v1                                true         DaemonSet
-    deployments                       deploy       apps/v1                                true         Deployment
-    replicasets                       rs           apps/v1                                true         ReplicaSet
-    statefulsets                      sts          apps/v1                                true         StatefulSet
-    tokenreviews                                   authentication.k8s.io/v1               false        TokenReview
-    localsubjectaccessreviews                      authorization.k8s.io/v1                true         LocalSubjectAccessReview
-    selfsubjectaccessreviews                       authorization.k8s.io/v1                false        SelfSubjectAccessReview
-    selfsubjectrulesreviews                        authorization.k8s.io/v1                false        SelfSubjectRulesReview
-    subjectaccessreviews                           authorization.k8s.io/v1                false        SubjectAccessReview
-    horizontalpodautoscalers          hpa          autoscaling/v1                         true         HorizontalPodAutoscaler
-    cronjobs                          cj           batch/v1beta1                          true         CronJob
-    jobs                                           batch/v1                               true         Job
-    certificatesigningrequests        csr          certificates.k8s.io/v1                 false        CertificateSigningRequest
-    leases                                         coordination.k8s.io/v1                 true         Lease
-    bgpconfigurations                              crd.projectcalico.org/v1               false        BGPConfiguration
-    bgppeers                                       crd.projectcalico.org/v1               false        BGPPeer
-    blockaffinities                                crd.projectcalico.org/v1               false        BlockAffinity
-    clusterinformations                            crd.projectcalico.org/v1               false        ClusterInformation
-    felixconfigurations                            crd.projectcalico.org/v1               false        FelixConfiguration
-    globalnetworkpolicies                          crd.projectcalico.org/v1               false        GlobalNetworkPolicy
-    globalnetworksets                              crd.projectcalico.org/v1               false        GlobalNetworkSet
-    hostendpoints                                  crd.projectcalico.org/v1               false        HostEndpoint
-    ipamblocks                                     crd.projectcalico.org/v1               false        IPAMBlock
-    ipamconfigs                                    crd.projectcalico.org/v1               false        IPAMConfig
-    ipamhandles                                    crd.projectcalico.org/v1               false        IPAMHandle
-    ippools                                        crd.projectcalico.org/v1               false        IPPool
-    kubecontrollersconfigurations                  crd.projectcalico.org/v1               false        KubeControllersConfiguration
-    networkpolicies                                crd.projectcalico.org/v1               true         NetworkPolicy
-    networksets                                    crd.projectcalico.org/v1               true         NetworkSet
-    endpointslices                                 discovery.k8s.io/v1beta1               true         EndpointSlice
-    events                            ev           events.k8s.io/v1                       true         Event
-    ingresses                         ing          extensions/v1beta1                     true         Ingress
-    flowschemas                                    flowcontrol.apiserver.k8s.io/v1beta1   false        FlowSchema
-    prioritylevelconfigurations                    flowcontrol.apiserver.k8s.io/v1beta1   false        PriorityLevelConfiguration
-    ingressclasses                                 networking.k8s.io/v1                   false        IngressClass
-    ingresses                         ing          networking.k8s.io/v1                   true         Ingress
-    networkpolicies                   netpol       networking.k8s.io/v1                   true         NetworkPolicy
-    runtimeclasses                                 node.k8s.io/v1                         false        RuntimeClass
-    poddisruptionbudgets              pdb          policy/v1beta1                         true         PodDisruptionBudget
-    podsecuritypolicies               psp          policy/v1beta1                         false        PodSecurityPolicy
-    clusterrolebindings                            rbac.authorization.k8s.io/v1           false        ClusterRoleBinding
-    clusterroles                                   rbac.authorization.k8s.io/v1           false        ClusterRole
-    rolebindings                                   rbac.authorization.k8s.io/v1           true         RoleBinding
-    roles                                          rbac.authorization.k8s.io/v1           true         Role
-    priorityclasses                   pc           scheduling.k8s.io/v1                   false        PriorityClass
-    csidrivers                                     storage.k8s.io/v1                      false        CSIDriver
-    csinodes                                       storage.k8s.io/v1                      false        CSINode
-    storageclasses                    sc           storage.k8s.io/v1                      false        StorageClass
-    volumeattachments                              storage.k8s.io/v1                      false        VolumeAttachment   
-
-    # Remove namespaces that get stuck in terminating state
-    kubectl get namespace logging -o json > logging.json
-    
-    # open logging.json and remove kubernetes from finalizers
-    {
-    "apiVersion": "v1",
-    "kind": "Namespace",
-    "metadata": {
-        "creationTimestamp": "2019-05-14T13:55:20Z",
-        "labels": {
-            "name": "logging"
-        },
-        "name": "logging",
-        "resourceVersion": "29571918",
-        "selfLink": "/api/v1/namespaces/logging",
-        "uid": "e9516a8b-764f-11e9-9621-0a9c41ba9af6"
-    },
-    "spec": {
-        "finalizers": [
-        ]
-    },
-    "status": {
-        "phase": "Terminating"
-    }
-
-    # replace logging descriptor
-    kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
-
-## 03/21/2021
-
 ## Rancher 2.4.8 - RKE 1.1.10 - Cert-Manager 0.15.0
 
 ### Remove
@@ -556,4 +416,148 @@ It's all about Kubernetes version....
 
     # bring up UI
     https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
+
+
+
+
+
+
+## Learning
+
+    kubectl get nodes
+    kubectl get namespaces
+
+    kubectl get pods -n default
+    No resources found in kube-node-lease namespace.
+
+    kubectl get pods -n nginx-ingress
+    NAME                                    READY   STATUS    RESTARTS   AGE
+    default-http-backend-65dd5949d9-h2p26   1/1     Running   0          79m
+    nginx-ingress-controller-6rnjx          1/1     Running   0          79m
+    nginx-ingress-controller-bw8b6          1/1     Running   0          79m
+    nginx-ingress-controller-qwmn2          1/1     Running   0          79m
+
+    kubectl get pods -n kube-node-lease
+    No resources found in kube-node-lease namespace.
+
+    kubectl get pods -n kube-public
+    No resources found in kube-node-lease namespace.
+
+    kubectl get pods -n kube-system
+    NAME                                       READY   STATUS      RESTARTS   AGE
+    calico-kube-controllers-6c8ddcb6cd-5rt9f   1/1     Running     0          82m
+    canal-9zrdr                                2/2     Running     0          82m
+    canal-c9ggq                                2/2     Running     0          82m
+    canal-pzdgg                                2/2     Running     0          82m
+    coredns-669b8675c5-jsddl                   1/1     Running     0          81m
+    coredns-669b8675c5-s7wgl                   1/1     Running     0          81m
+    coredns-autoscaler-79599b9dc6-pw9c5        1/1     Running     0          81m
+    metrics-server-6cc9c79d8c-b87rt            1/1     Running     2          81m
+    rke-coredns-addon-deploy-job-t5qz5         0/1     Completed   0          82m
+    rke-ingress-controller-deploy-job-f67mx    0/1     Completed   0          81m
+    rke-metrics-addon-deploy-job-mshld         0/1     Completed   0          81m
+    rke-network-plugin-deploy-job-tkpmz        0/1     Completed   0          82m
+
+    kubectl api-resources
+    NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
+    bindings                                       v1                                     true         Binding
+    componentstatuses                 cs           v1                                     false        ComponentStatus
+    configmaps                        cm           v1                                     true         ConfigMap
+    endpoints                         ep           v1                                     true         Endpoints
+    events                            ev           v1                                     true         Event
+    limitranges                       limits       v1                                     true         LimitRange
+    namespaces                        ns           v1                                     false        Namespace
+    nodes                             no           v1                                     false        Node
+    persistentvolumeclaims            pvc          v1                                     true         PersistentVolumeClaim
+    persistentvolumes                 pv           v1                                     false        PersistentVolume
+    pods                              po           v1                                     true         Pod
+    podtemplates                                   v1                                     true         PodTemplate
+    replicationcontrollers            rc           v1                                     true         ReplicationController
+    resourcequotas                    quota        v1                                     true         ResourceQuota
+    secrets                                        v1                                     true         Secret
+    serviceaccounts                   sa           v1                                     true         ServiceAccount
+    services                          svc          v1                                     true         Service
+    mutatingwebhookconfigurations                  admissionregistration.k8s.io/v1        false        MutatingWebhookConfiguration
+    validatingwebhookconfigurations                admissionregistration.k8s.io/v1        false        ValidatingWebhookConfiguration
+    customresourcedefinitions         crd,crds     apiextensions.k8s.io/v1                false        CustomResourceDefinition
+    apiservices                                    apiregistration.k8s.io/v1              false        APIService
+    controllerrevisions                            apps/v1                                true         ControllerRevision
+    daemonsets                        ds           apps/v1                                true         DaemonSet
+    deployments                       deploy       apps/v1                                true         Deployment
+    replicasets                       rs           apps/v1                                true         ReplicaSet
+    statefulsets                      sts          apps/v1                                true         StatefulSet
+    tokenreviews                                   authentication.k8s.io/v1               false        TokenReview
+    localsubjectaccessreviews                      authorization.k8s.io/v1                true         LocalSubjectAccessReview
+    selfsubjectaccessreviews                       authorization.k8s.io/v1                false        SelfSubjectAccessReview
+    selfsubjectrulesreviews                        authorization.k8s.io/v1                false        SelfSubjectRulesReview
+    subjectaccessreviews                           authorization.k8s.io/v1                false        SubjectAccessReview
+    horizontalpodautoscalers          hpa          autoscaling/v1                         true         HorizontalPodAutoscaler
+    cronjobs                          cj           batch/v1beta1                          true         CronJob
+    jobs                                           batch/v1                               true         Job
+    certificatesigningrequests        csr          certificates.k8s.io/v1                 false        CertificateSigningRequest
+    leases                                         coordination.k8s.io/v1                 true         Lease
+    bgpconfigurations                              crd.projectcalico.org/v1               false        BGPConfiguration
+    bgppeers                                       crd.projectcalico.org/v1               false        BGPPeer
+    blockaffinities                                crd.projectcalico.org/v1               false        BlockAffinity
+    clusterinformations                            crd.projectcalico.org/v1               false        ClusterInformation
+    felixconfigurations                            crd.projectcalico.org/v1               false        FelixConfiguration
+    globalnetworkpolicies                          crd.projectcalico.org/v1               false        GlobalNetworkPolicy
+    globalnetworksets                              crd.projectcalico.org/v1               false        GlobalNetworkSet
+    hostendpoints                                  crd.projectcalico.org/v1               false        HostEndpoint
+    ipamblocks                                     crd.projectcalico.org/v1               false        IPAMBlock
+    ipamconfigs                                    crd.projectcalico.org/v1               false        IPAMConfig
+    ipamhandles                                    crd.projectcalico.org/v1               false        IPAMHandle
+    ippools                                        crd.projectcalico.org/v1               false        IPPool
+    kubecontrollersconfigurations                  crd.projectcalico.org/v1               false        KubeControllersConfiguration
+    networkpolicies                                crd.projectcalico.org/v1               true         NetworkPolicy
+    networksets                                    crd.projectcalico.org/v1               true         NetworkSet
+    endpointslices                                 discovery.k8s.io/v1beta1               true         EndpointSlice
+    events                            ev           events.k8s.io/v1                       true         Event
+    ingresses                         ing          extensions/v1beta1                     true         Ingress
+    flowschemas                                    flowcontrol.apiserver.k8s.io/v1beta1   false        FlowSchema
+    prioritylevelconfigurations                    flowcontrol.apiserver.k8s.io/v1beta1   false        PriorityLevelConfiguration
+    ingressclasses                                 networking.k8s.io/v1                   false        IngressClass
+    ingresses                         ing          networking.k8s.io/v1                   true         Ingress
+    networkpolicies                   netpol       networking.k8s.io/v1                   true         NetworkPolicy
+    runtimeclasses                                 node.k8s.io/v1                         false        RuntimeClass
+    poddisruptionbudgets              pdb          policy/v1beta1                         true         PodDisruptionBudget
+    podsecuritypolicies               psp          policy/v1beta1                         false        PodSecurityPolicy
+    clusterrolebindings                            rbac.authorization.k8s.io/v1           false        ClusterRoleBinding
+    clusterroles                                   rbac.authorization.k8s.io/v1           false        ClusterRole
+    rolebindings                                   rbac.authorization.k8s.io/v1           true         RoleBinding
+    roles                                          rbac.authorization.k8s.io/v1           true         Role
+    priorityclasses                   pc           scheduling.k8s.io/v1                   false        PriorityClass
+    csidrivers                                     storage.k8s.io/v1                      false        CSIDriver
+    csinodes                                       storage.k8s.io/v1                      false        CSINode
+    storageclasses                    sc           storage.k8s.io/v1                      false        StorageClass
+    volumeattachments                              storage.k8s.io/v1                      false        VolumeAttachment   
+
+    # Remove namespaces that get stuck in terminating state
+    kubectl get namespace logging -o json > logging.json
+    
+    # open logging.json and remove kubernetes from finalizers
+    {
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "creationTimestamp": "2019-05-14T13:55:20Z",
+        "labels": {
+            "name": "logging"
+        },
+        "name": "logging",
+        "resourceVersion": "29571918",
+        "selfLink": "/api/v1/namespaces/logging",
+        "uid": "e9516a8b-764f-11e9-9621-0a9c41ba9af6"
+    },
+    "spec": {
+        "finalizers": [
+        ]
+    },
+    "status": {
+        "phase": "Terminating"
+    }
+
+    # replace logging descriptor
+    kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
+
 
