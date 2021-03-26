@@ -66,6 +66,9 @@ https://github.com/helm/helm/releases
     # delete chart
     helm uninstall <chart> -n <namespace>
 
+    # get values used in deployment
+    helm get values <chart> -n <namespace>
+
 ## Kubernetes
 
 https://github.com/kubernetes/kubernetes/releases
@@ -436,14 +439,14 @@ https://github.com/rancher/rancher/releases
     kubectl apply --validate=false -f https://github.com/jetstack/cert-manager/releases/download/v0.15.0/cert-manager.crds.yaml
     helm repo add jetstack https://charts.jetstack.io
     help repo update
-    helm install cert-manager jetstack/cert-manager -n cert-manager --version v0.15.0
+    helm install cert-manager jetstack/cert-manager --version v0.15.0 -n cert-manager
     kubectl rollout status deploy/cert-manager -n cert-manager
 
     # install rancher (run on primary node)
     kubectl create namespace cattle-system
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
     helm repo update
-    helm install rancher rancher-stable/rancher --version 2.4.8 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw3-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
+    helm install rancher rancher-stable/rancher --version 2.4.8 --set auditLog.level=1 --set hostname=rancher-ha-jw3-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
@@ -476,14 +479,15 @@ https://github.com/rancher/rancher/releases
     kubectl create namespace cert-manager
     helm repo add jetstack https://charts.jetstack.io
     helm repo update
-    helm install cert-manager jetstack/cert-manager -n cert-manager --version v1.0.4 
+    helm install cert-manager jetstack/cert-manager --version v1.0.4 -n cert-manager
     kubectl rollout status deploy/cert-manager -n cert-manager
 
     # install rancher (run on primary node)
     kubectl create namespace cattle-system
     helm repo add rancher-stable https://releases.rancher.com/server-charts/stable
-    helm repo update
-    helm install rancher rancher-stable/rancher --version 2.5.7 --namespace cattle-system --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2'
+    helm repo update  --set letsEncrypt.environment=staging
+    #helm upgrade rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com  --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
+    helm install rancher rancher-stable/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com  --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system
     kubectl rollout status deploy/rancher -n cattle-system
     kail --ns=cattle-system --ns=cert-manager
 
