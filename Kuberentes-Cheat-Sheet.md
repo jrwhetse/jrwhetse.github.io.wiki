@@ -376,11 +376,11 @@ https://github.com/rancher/rancher/releases
 
 It's all about Kuberenetes version....
 
+RKE 1.2.6 uses v1.20.x of Kubernetes by default which causes problems with RKE and the network. In order to stay with Kubernetes 18.16.1, you have to update the rancher-cluster.yml and call rke up. Instructions below...
+
 #### Manual 
 
-    # rke 1.2.6 uses v1.20.x of kuberentes by default which causes problems with rke and the network. In order to stay with kubenrets 18.16.1, you have to update the rancher-cluster.yml and call rke up. Instructions below...
-
-    # update rancher-cluster.yml file and set kuberentes_version = rancher
+    # update rancher-cluster.yml file and set kuberentes_version
     kubernetes_version: v1.18.16-rancher1-1
 
     # install rke (run on all nodes)
@@ -412,9 +412,8 @@ It's all about Kuberenetes version....
     
     # update the rancher-ha/roles/templates/home/rancher/rancher-clustery.yml and set kubernetes_version: v1.18.16-rancher1-1
     
-    # execute rancher helper playbook
+    # execute rancher helper playbook. This playbook updates docker, rancher, rancher_cli, kubectl, helm and installs kail
     ansible-playbook playbooks/rancher-ha/main.yml -i inventories/mgmt --extra-vars '{"project_id": "jw", "octet": {"id_1": "60", "id_2": "61", "id_3": "62"} }'
-    # login to the UI
 
     # watch pods
     watch -n 2 kubectl get pods -A
