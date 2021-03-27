@@ -376,8 +376,9 @@ https://github.com/rancher/rancher/releases
 
 It's all about Kuberenetes version....
 
+### Manual 
+
     # rke 1.2.6 uses v1.20.x of kuberentes by default which causes problems with rke and the network. In order to stay with kubenrets 18.16.1, you have to update the rancher-cluster.yml and call rke up. Instructions below...
-    # update the mgmt/group_vars/rancher_ha.yml file to use 2.5.7 variables instead of 2.4.8
 
     # update rancher-cluster.yml file and set kuberentes_version = rancher
     kubernetes_version: v1.18.16-rancher1-1
@@ -398,6 +399,22 @@ It's all about Kuberenetes version....
     helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
     helm repo update
     helm upgrade --install rancher rancher-latest/rancher --version 2.5.7 --set auditLog.level=1 --set hostname=rancher-ha-jw4-mgmt.bylightsdc.bylight.com --set ingress.tls.source=letsEncrypt --set letsEncrypt.email=jonathan.whetsell@bylight.com --set letsEncrypt.environment=staging --set 'extraEnv[0].name=CATTLE_TLS_MIN_VERSION' --set 'extraEnv[0].value=1.2' -n cattle-system  
+
+    # watch pods
+    watch -n 2 kubectl get pods -A
+
+    # bring up UI
+    https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
+
+### Automated
+
+    # update the mgmt/group_vars/rancher_ha.yml file to use 2.5.7 variables instead of 2.4.8
+    
+    # update the rancher-ha/roles/templates/home/rancher/rancher-clustery.yml and set kubernetes_version: v1.18.16-rancher1-1
+    
+    # execute rancher helper playbook
+    ansible-playbook playbooks/rancher-ha/main.yml -i inventories/mgmt --extra-vars '{"project_id": "jw", "octet": {"id_1": "60", "id_2": "61", "id_3": "62"} }'
+    # login to the UI
 
     # watch pods
     watch -n 2 kubectl get pods -A
