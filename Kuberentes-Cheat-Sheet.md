@@ -376,7 +376,7 @@ https://github.com/rancher/rancher/releases
 
 It's all about Kuberenetes version....
 
-### Manual 
+#### Manual 
 
     # rke 1.2.6 uses v1.20.x of kuberentes by default which causes problems with rke and the network. In order to stay with kubenrets 18.16.1, you have to update the rancher-cluster.yml and call rke up. Instructions below...
 
@@ -406,7 +406,7 @@ It's all about Kuberenetes version....
     # bring up UI
     https://rancher-ha-jw4-mgmt.bylightsdc.bylight.com
 
-### Automated
+#### Automated
 
     # update the mgmt/group_vars/rancher_ha.yml file to use 2.5.7 variables instead of 2.4.8
     
