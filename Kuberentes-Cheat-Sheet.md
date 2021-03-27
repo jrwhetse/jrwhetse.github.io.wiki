@@ -415,7 +415,7 @@ RKE 1.2.6 uses v1.20.x of Kubernetes by default which causes problems with RKE a
     # execute rancher helper playbook. This playbook updates docker, rancher, rancher_cli, kubectl, helm and installs kail
     ansible-playbook playbooks/rancher-ha/main.yml -i inventories/mgmt --extra-vars '{"project_id": "jw", "octet": {"id_1": "60", "id_2": "61", "id_3": "62"} }'
 
-    # watch pods
+    # watch pods (on primary node)
     watch -n 2 kubectl get pods -A
 
     # bring up UI
