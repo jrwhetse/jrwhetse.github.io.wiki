@@ -60,6 +60,9 @@ https://github.com/rancher/rke/releases
     # rke list versions
     rke config --list-version --all
 
+    # test rke dns
+    kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 -- nslookup kubernetes.default
+
 ## Helm
 
 https://github.com/helm/helm/releases
