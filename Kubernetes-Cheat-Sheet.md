@@ -62,6 +62,7 @@ https://github.com/rancher/rke/releases
 
     # test rke dns
     kubectl run -it --rm --restart=Never busybox --image=busybox:1.28 -- nslookup kubernetes.default
+    kubectl run -it --rm --restart=Never dnsutils --image=gcr.io/kubernetes-e2e-test-images/dnsutils:1.3 -- /bin/sh
 
 ## Helm
 
