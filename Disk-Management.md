@@ -524,5 +524,7 @@ For TYPE lvm, run the following commands
 Example
 
   pvresize /dev/xvda2
+
   lvextend -l +100%FREE /dev/rootvg/var
+
   xfs_growfs /dev/rootvg/var
