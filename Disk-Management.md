@@ -463,3 +463,66 @@ Mount
     mount <mount>
     mount /var/log/audit
     
+
+Login to the instance containing the volume to be increased. There are 2 different actions that can be taken depending on if the volume is partitioned or the entire device block is managed by LVM. To determine if the disk contains a partition, run the lsblk command. If the disk contains a partition, you will see an entry under the disk with the TYPE "part". If a partition isn't used, you will see TYPE "lvm"
+
+    # example of a disk with partition
+    lsblk
+    NAME                MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+    nvme1n1             259:0    0 1000G  0 disk
+    ├─nvme1n1p1         259:1    0   60G  0 part
+    │ └─vg_opt-lv_opt   253:3    0  2.5T  0 lvm  /opt
+    └─nvme1n1p2         259:2    0  940G  0 part
+
+    # example of a disk without partition
+    NAME                          MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+    xvdf                          202:80   0  100G  0 disk
+    └─vg_docker-lv_var_lib_docker 253:7    0  100G  0 lvm  /var/lib/docker
+
+For TYPE part, run the following commands
+
+    # install utility in order to grow partition size without using fdisk
+    yum install cloud-utils-growpart
+   
+    # expand the partition
+    growpart /dev/<device_name> <partition> 1
+    
+    # list physical volumes
+    pvs
+    
+    # resize partition
+    pvresize /dev/<parition>
+
+    # list volume groups and logical volumes
+    vgs;lvs;
+    
+    # extend the logical volume
+    lvextend -l +100%FREE /dev/<volume_group>/<logical_volume>
+    xfs_growfs /dev/<volume_group>/<logical_volume>
+
+    # verify
+    lsblk 
+
+For TYPE lvm, run the following commands
+
+    # list physical volumes
+    pvs
+    
+    # resize device
+    pvresize /dev/<device_name>
+
+    # list volume groups and logical volumes
+    vgs;lvs;
+    
+    # extend the logical volume
+    lvextend -l +100%FREE /dev/<volume_group>/<logical_volume>
+    xfs_growfs /dev/<volume_group>/<logical_volume>
+
+    # verify
+    lsblk 
+
+Example
+
+  pvresize /dev/xvda2
+  lvextend -l +100%FREE /dev/rootvg/var
+  xfs_growfs /dev/rootvg/var
