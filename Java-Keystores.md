@@ -9,6 +9,7 @@
     * [Server Identity Certificate](#server-identity-certificate)
     * [Trusted Certificate Authorities](#trusted-certificate-authorities)
     * [Verify Certificates](#verify-certificates)
+    * [Import Multiple Certs](#import-multiple-certs)
 
 ## Overview
 
@@ -76,6 +77,26 @@ Outgoing SSL connections to remote servers will be presented with a certificate 
 
     # check certificate being presented
     openssl s_client -showcerts -connect {fqdn}:{port}
+
+
+## Insert Multiple Certs
+
+`#!/bin/bash
+PEM_FILE=$1
+PASSWORD=$2
+KEYSTORE=$3
+# number of certs in the PEM file
+CERTS=$(grep 'END CERTIFICATE' $PEM_FILE| wc -l)
+# For every cert in the PEM file, extract it and import into the JKS keystore
+# awk command: step 1, if line is in the desired cert, print the line
+#              step 2, increment counter when last line of cert is found
+for N in $(seq 0 $(($CERTS - 1))); do
+  ALIAS="${PEM_FILE%.*}-$N"
+  cat $PEM_FILE |
+    awk "n==$N { print }; /END CERTIFICATE/ { n++ }" |
+    keytool -noprompt -import -trustcacerts \
+            -alias $ALIAS -keystore $KEYSTORE -storepass $PASSWORD
+done`
 
 ## Notes
 
