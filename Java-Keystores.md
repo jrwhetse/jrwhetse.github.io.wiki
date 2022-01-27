@@ -79,7 +79,7 @@ Outgoing SSL connections to remote servers will be presented with a certificate 
     openssl s_client -showcerts -connect {fqdn}:{port}
 
 
-## Insert Multiple Certs
+## Import Multiple Certs
 
 `#!/bin/bash
 PEM_FILE=$1
