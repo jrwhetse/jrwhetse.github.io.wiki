@@ -26,3 +26,7 @@ I keep typing ll and command now found. Run the following to create an a ll alia
        }
     }
 
+### Grep
+
+    .\strings.exe 'C:\Windows\Temp\arbortext_layout_developer\PTCArbortextLD Win64 12.0.0.1.exe' | Select-String -Pattern "option"
+
