@@ -73,7 +73,7 @@ See Chocolatey Installation Document on how to Install the Chocolatey Windows Pa
     # download, extract and install
     ##################################
     sudo rm -rf /tmp/apache-maven-3.8.2
-    sudo wget https://nexus.aws.myhealth.va.gov/repository/tools/maven/apache-maven-3.8.2-bin.tar.gz -P /tmp
+    sudo wget https://dlcdn.apache.org/maven/maven-3/3.8.4/binaries/apache-maven-3.8.2-bin.tar.gz -P /tmp
     sudo mkdir -p /opt/maven
     sudo tar -xvzf /tmp/apache-maven-3.8.2-bin.tar.gz --strip-components=1 -C /opt/maven
 
