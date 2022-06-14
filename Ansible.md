@@ -103,3 +103,96 @@ Run a simple ping test against localhost
         "ping": "pong"
     }
 
+## Windows
+
+References
+
+ 
+
+ 
+
+ 
+
+Setup
+
+Windows Destination Host
+
+The windows destination host should include https://docs.microsoft.com/en-us/powershell/ . It is preferred that PowerShell 7 is installed and the default PowerShell version, but it is not required as both 5.x and 7.x can be installed and utilized side by side on the host. PowerShell 5 has some limitations, such as the inability to download a file larger than 2GB, where this has been fixed in PowerShell 7. If desired and the option is available, you can migrate from [PowerShell 5 to 7](https://docs.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7?view=powershell-7.2).
+
+Ansible offers the ability to specify which executable to run for any given task by using by passing the vars argument. By default, Ansible will use the default PowerShell installation (powershell.exe). To specify that a task be executed by PowerShell 7 (pwsh.exe), the executable argument can be specified in the task
+
+In Ansible, the vars argument can be utilized to tell the remote Windows host which executable to use. By default, the powershell.exe is utilized which is PowerShell 5. The example below shows how to download an artifact using PowerShell 7, which avoids the 2G limitation mentioned above.
+
+- name: download artifact
+  win_get_url:
+    url: https://foo.com/bar.zip
+    dest: c:/windows/temp/bar.zip
+    force: True   
+  vars:
+    executable: pwsh.exe
+  register: win_get_url
+
+The destination Windows Host must have [Enable-PSRemoting](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enable-psremoting?view=powershell-7.2) option configured, to allow Ansible to connect and execute tasks. To enable this feature, use the link above which explains options for enabling PSRemoting with PowerShell cmdlet command. Please verify that both 5985 and 5986 are open on the host and can be connected to remotely.
+
+Connections
+
+Ansible connects to Windows using [Windows Remote Management (WinRM) ](https://docs.ansible.com/ansible/latest/user_guide/windows_winrm.html)or [PSRP (PowerShell Remote Protocol)](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/psrp_connection.html). This document covers PSRP as it appears to be the superior option.
+
+Direct Access
+
+I haven’t had the luxury of testing Ansible and connections to Windows hosts in which Ansible has direct access to the Windows host. This needs to be tested, but a direct connection would be easier than through a Linux Bastion host.
+
+Proxy Access through Linux Bastion Host
+
+** This needs to be fully worked out. It works, but I haven’t tested if all information is required
+
+Ansible provides a 
+
+Define the windows hosts in the host file
+
+foobarhost ansible_host=192.168.1.3 ansible_user=Administrator
+
+Modify the Ansible hosts file and setup a Windows group
+
+[windows]
+foobarhost
+
+Add the following group variables which will be applied to all hosts in the [windows] host group. 
+
+[windows:vars]
+ansible_user=Administrator
+ansible_password=TempPassword123!
+ansible_connection=psrp
+ansible_psrp_protocol=http
+ansible_psrp_proxy=socks5h://localhost:1234
+ansible_psrp_port=5985
+
+
+
+Notes:
+
+Socks Proxy
+
+ssh -o ServerAliveInterval=15 -o ControlMaster=auto -o ControlPersist=no -o ControlPath=/home/jwhetsell/.ssh/ssh-%r@%h:%p -CfNq -D 127.0.0.1:1234 -p 22 [ec2-user@10.204.0.10](mailto:ec2-user@10.204.0.10)
+
+RDP Tunnel
+
+ssh -L 3389:10.203.1.124:3389 10.203.0.10 -l ec2-user -fNq
+
+
+
+Dependencies
+
+ansible-galaxy collection install ansible.windows
+
+ansible-galaxy collection install community.windows
+
+http://www.hurryupandwait.io/blog/a-look-under-the-hood-at-powershell-remoting-through-a-ruby-cross-plaform-lens 
+
+I run ssh -o "ControlMaster=auto" -o "ControlPersist=no" -o "ControlPath=~/.ssh/cp/ssh-%r@%h:%p" -CfNq -D 127.0.0.1:1234 -p 22 [ec2-user@10.203.0.10](mailto:ec2-user@10.203.0.10) to create the socks p
+
+pip3 install pypsrp requests[socks]
+
+pip3 install boto
+
+https://stackoverflow.com/questions/34334209/how-to-make-ansible-connect-to-windows-host-behind-linux-jump-server
