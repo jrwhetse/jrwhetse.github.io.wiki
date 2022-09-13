@@ -10,6 +10,7 @@
   * [Rancher 2.5.7 - RKE 1.2.6 - Cert-Manager 1.0.4](#rancher-257---rke-126---cert-manager-104)
   * [How to Upgrade from 2.4.8 to 2.5.7](#how-to-upgrade-from-248-to-257)
   * [Learning](#learning)
+  * [Documents](#documents)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -563,5 +564,7 @@ RKE 1.2.6 uses v1.20.x of Kubernetes by default which causes problems with RKE a
 
     # replace logging descriptor
     kubectl replace --raw "/api/v1/namespaces/logging/finalize" -f ./logging.json
+
+## Documents
 
 
