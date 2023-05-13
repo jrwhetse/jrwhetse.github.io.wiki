@@ -3,13 +3,12 @@
 ## Table of Contents
 
 * [Overview](#overview)
-* [References](#references)
-    * [List/Export Content](#listexport-content)
-    * [Remove Certificate](#remove-certificate)
-    * [Server Identity Certificate](#server-identity-certificate)
-    * [Trusted Certificate Authorities](#trusted-certificate-authorities)
-    * [Verify Certificates](#verify-certificates)
-    * [Import Multiple Certs](#import-multiple-certs)
+* [List/Export Content](#listexport-content)
+* [Remove Certificate](#remove-certificate)
+* [Server Identity Certificate](#server-identity-certificate)
+* [Trusted Certificate Authorities](#trusted-certificate-authorities)
+* [Verify Certificates](#verify-certificates)
+* [Import Multiple Certs](#import-multiple-certs)
 
 ## Overview
 
