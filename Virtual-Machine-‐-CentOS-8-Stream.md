@@ -26,13 +26,14 @@ View Create Summary
 Start Virtual Machine
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-start.png)
 
+```
 Command Line 
 mkdir /media/cdrom
 mount /dev/sr0 /media/cdrom
 cd /media/cdrom
 ./VBoxLinuxAdditions.run
 shutdown -h now
-
+```
 
 
 
