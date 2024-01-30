@@ -25,6 +25,7 @@ Create New Hardware Profile
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-hardware.png)
 
 Create New Virtual Disk
+
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-disk.png)
 
 View Create Summary
