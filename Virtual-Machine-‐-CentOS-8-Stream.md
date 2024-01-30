@@ -56,7 +56,21 @@ CentOS 8 Setup License
 CentOS 8 Setup License Accepted
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-accepted.png)
 
+Gnome Login
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-login.png)
 
+Gnome Initial Setup
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-initial-setup.png)
+
+Gnome Terminal
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-terminal.png)
+
+Give Local User Root Privileges without Password
+```
+sudo tee /etc/soders.d/jwhetsell > /dev/null <<EOF
+jwhetsell        ALL=(ALL)        NOPASSWD: ALL
+EOF
+```
 
 ```
 Command Line 
