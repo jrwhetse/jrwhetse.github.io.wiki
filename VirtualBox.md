@@ -1,6 +1,6 @@
 # Virtual Machine
 
-## VirtualBox and Extensions Pack
+## Install VirtualBox and Extensions Pack
 
 Download both [Virtual Box](https://www.virtualbox.org/wiki/Downloads) for your host operating system and the extension pack.
 
