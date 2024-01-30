@@ -82,12 +82,20 @@ EOF
 ```
 
 ```
-Command Line 
+# GUI
+In VirtualBox, select Devices/Install Guest Additions CD Image
+Double click the VBOXADDITIONS_<version> icon on the VM desktop
+Select Open Autorun Prompt. 
+Terminal will open and show installation progress
+When done, reboot and you can now view full screen
+
+# Command Line 
 mkdir /media/cdrom
 mount /dev/sr0 /media/cdrom
 cd /media/cdrom
 ./VBoxLinuxAdditions.run
 shutdown -h now
+
 ```
 
 
