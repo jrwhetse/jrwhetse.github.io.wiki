@@ -6,21 +6,24 @@
 
 Enable clipboard to behave like Putty. (Right Click copies selection into buffer)
 
-    # install gpaste
-    yum install gpaste gpaste-ui gnome-shell-extension-gpaste
+#### install gpaste
 
-    # launch configuration tool
-    gpaste-client settings
+yum install gpaste gpaste-ui gnome-shell-extension-gpaste
 
-    # settings
-    Settings/General Behavior
+#### launch configuration tool
 
-    Turn on - Enable the gnome-shell extension
-    Turn on - Sync Clipboard with Primary Selection
+gpaste-client settings
 
-    ![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/centos/gpaste.png)
+#### settings
+    
+Settings/General Behavior
 
-    https://www.mankier.com/1/gpaste-client
+Turn on - Enable the gnome-shell extension
+Turn on - Sync Clipboard with Primary Selection
+
+![image](https://github.com/jrwhetse/jrwhetse.github.io/blob/master/images/centos/gpaste.png)
+
+https://www.mankier.com/1/gpaste-client
 
 ### Visual Studio Code
 
