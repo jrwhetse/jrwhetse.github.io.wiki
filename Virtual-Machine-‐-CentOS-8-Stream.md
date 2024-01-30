@@ -131,3 +131,16 @@ EOF
 
 ## Install Software
 
+Install Git
+```
+sudo yum install git -y
+```
+
+Checkout bl-devops-vm project which has software installation scripts
+
+```
+mkdir -p /home/jwhetsell/Projects
+cd /home/jwhetsell/Projects/
+git clone https://<PAT>@github.com/ByLightSDC/bl-devops-ansible.git
+git clone https://<PAT>@github.com/ByLightSDC/bl-devops-terraform.git
+git clone https://<PAT>@github.com/ByLightSDC/bl-devops-vm.git
