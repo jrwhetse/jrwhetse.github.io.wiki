@@ -27,6 +27,8 @@ Create New Virtual Disk
 View Create Summary
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-summary.png)
 
+## Configure New Virtual Machine
+
 Setup Virtual Machine Clipboard / Drag and Drop - Bidirectional
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-settings-clipboard.png)
 
@@ -35,6 +37,8 @@ Setup Virtual Machine Video
 
 Start Virtual Machine
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-start.png)
+
+## Setup Operating System
 
 CentOS 8 Language
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-language.png)
@@ -69,6 +73,8 @@ CentOS 8 Setup License
 CentOS 8 Setup License Accepted
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-accepted.png)
 
+## Configure Gnome
+
 Gnome Login
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-login.png)
 
@@ -78,6 +84,7 @@ Gnome Initial Setup
 Gnome Terminal
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-terminal.png)
 
+## Additional Steps
 Login as Root and Update Packages
 ```
 sudo yum install -y 
@@ -93,50 +100,34 @@ Reboot Operating System
 sudo systemctl reboot
 ```
 
-Insert Guest Additions CD
+Insert Guest Additions ISO
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-cd.png)
 
 Install Guest Additions
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-confirm.png)
 
-Give Local User Root Privileges without Password
+If You do not see the prompt above after inserting the Guest Additions ISO, run the following to mount and execute Guest Additions Installation
+```
+sudo mkdir /media/cdrom
+sudo mount /dev/sr0 /media/cdrom
+sudo cd /media/cdrom
+sudo ./VBoxLinuxAdditions.run
+sudo systemctl reboot
+```
+
+Restart Operating System After Guest Additions Install
+```
+sudo systemctl reboot
+```
+
+Your Screen should now be resizable and copy/paste from VM and Host OS should work
+
+Open Terminal and Give Local User Root Privileges without Password
 ```
 sudo vim /etc/sudoers.d/jwhetsell > /dev/null <<EOF
 jwhetsell        ALL=(ALL)        NOPASSWD: ALL
 EOF
 ```
 
-```
-# GUI
-In VirtualBox, select Devices/Install Guest Additions CD Image
-Double click the VBOXADDITIONS_<version> icon on the VM desktop
-Select Open Autorun Prompt. 
-Terminal will open and show installation progress
-When done, reboot and you can now view full screen
+## Install Software
 
-# Command Line 
-mkdir /media/cdrom
-mount /dev/sr0 /media/cdrom
-cd /media/cdrom
-./VBoxLinuxAdditions.run
-shutdown -h now
-
-```
-
-
-
-## Download Operating System ISOs
-
-CentOS 8 and 9 are can be found here: https://www.centos.org/download/
-
-Alma Linux 8 and 9 can be found here: https://almalinux.org/
-
-## CentOS 8 Stream
-
-Open VirtualBox and select Add
-
-## CentOS 9 Stream
-
-## Alma Linux 8
-
-## Alma Linux 9
