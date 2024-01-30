@@ -47,6 +47,9 @@ CentOS 8 Create User
 CentOS 8 Installation Drive
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-drive.png)
 
+CentOS 8 Network
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-network.png)
+
 CentOS 8 Summary Complete
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-summary-complete.png)
 
