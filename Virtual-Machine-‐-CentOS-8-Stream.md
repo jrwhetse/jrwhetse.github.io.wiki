@@ -124,7 +124,7 @@ Your Screen should now be resizable and copy/paste from VM and Host OS should wo
 
 Open Terminal and Give Local User Root Privileges without Password
 ```
-sudo vim /etc/sudoers.d/jwhetsell > /dev/null <<EOF
+sudo tee /etc/sudoers.d/jwhetsell > /dev/null <<EOF
 jwhetsell        ALL=(ALL)        NOPASSWD: ALL
 EOF
 ```
