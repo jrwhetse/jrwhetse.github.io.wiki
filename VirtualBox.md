@@ -1,4 +1,4 @@
-# Virtual Machine
+# VirtualBox
 
 ## Install VirtualBox and Extensions Pack
 
