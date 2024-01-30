@@ -26,6 +26,38 @@ View Create Summary
 Start Virtual Machine
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-start.png)
 
+CentOS 8 Language
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-language.png)
+
+CentOS 8 Summary
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-summary.png)
+
+CentOS 8 Root User Setup
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-root.png)
+
+CentOS 8 Create User 
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-create-user.png)
+
+CentOS 8 Installation Drive
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-drive.png)
+
+CentOS 8 Summary Complete
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-summary-complete.png)
+
+CentOS 8 Install Complete
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-complete.png)
+
+CentOS 8 Setup
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup.png)
+
+CentOS 8 Setup License
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-license.png)
+
+CentOS 8 Setup License Accepted
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-accepted.png)
+
+
+
 ```
 Command Line 
 mkdir /media/cdrom
