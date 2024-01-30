@@ -2,9 +2,9 @@
 
 ## Setup
 
-[Install VirtualBox ](https://github.com/jrwhetse/jrwhetse.github.io/wiki/VirtualBox)
+* Install VirtualBox - https://github.com/jrwhetse/jrwhetse.github.io/wiki/VirtualBox
 
-Download ISO - https://www.centos.org/download/
+* Download ISO - https://www.centos.org/download/
 
 ## Create New Virtual Machine
 
