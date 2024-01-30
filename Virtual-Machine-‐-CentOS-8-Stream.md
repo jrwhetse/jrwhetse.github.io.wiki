@@ -23,6 +23,9 @@ Create New Virtual Disk
 View Create Summary
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-summary.png)
 
+Setup Virtual Machine Clipboard / Drag and Drop - Bidirectional
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-settings.png)
+
 Start Virtual Machine
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-start.png)
 
