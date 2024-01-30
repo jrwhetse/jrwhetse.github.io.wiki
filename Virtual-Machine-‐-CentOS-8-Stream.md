@@ -6,6 +6,10 @@
 
 * Download ISO - https://www.centos.org/download/
 
+## Notes
+
+Click Right+CTRL will take away focus from your VM. This will need to be used often during installation, but once guest additions is installed, you should be able to seamlessly move between the VM and Host OS.
+
 ## Create New Virtual Machine
 
 Open VirtualBox
@@ -74,9 +78,30 @@ Gnome Initial Setup
 Gnome Terminal
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-terminal.png)
 
+Login as Root and Update Packages
+```
+sudo yum install -y 
+```
+
+Install Kernel Headers and Development Packages (Required by Guest Additions)
+```
+sudo yum install kernel-devel* kernel-headers*
+```
+
+Reboot Operating System
+```
+sudo systemctl reboot
+```
+
+Insert Guest Additions CD
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-cd.png)
+
+Install Guest Additions
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-confirm.png)
+
 Give Local User Root Privileges without Password
 ```
-sudo tee /etc/soders.d/jwhetsell > /dev/null <<EOF
+sudo vim /etc/sudoers.d/jwhetsell > /dev/null <<EOF
 jwhetsell        ALL=(ALL)        NOPASSWD: ALL
 EOF
 ```
