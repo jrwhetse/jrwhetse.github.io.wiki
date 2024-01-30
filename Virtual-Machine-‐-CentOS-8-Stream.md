@@ -8,10 +8,23 @@ Download ISO - https://www.centos.org/download/
 
 ## Create New Virtual Machine
 
-Click Add Button
-![image](https://github.com/jrwhetse/jrwhetse.github.io/assets/7316327/bf768869-36c3-481e-9e50-004f1412278f)
+Open VirtualBox
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-main.png)
 
+Create New Virtual Machine
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create.png)
 
+Create New Hardware Profile
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-hardware.png)
+
+Create New Virtual Disk
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-disk.png)
+
+View Create Summary
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-summary.png)
+
+Start Virtual Machine
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-start.png)
 
 Command Line 
 mkdir /media/cdrom
