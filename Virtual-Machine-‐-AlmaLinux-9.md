@@ -14,33 +14,33 @@ Click Right+CTRL will take away focus from your VM. This will need to be used of
 
 Open VirtualBox
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-main.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-main.png)
 
 Create New Virtual Machine
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-create.png)
 
 Create New Hardware Profile
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-hardware.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-create-hardware.png)
 
 Create New Virtual Disk
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-disk.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-create-disk.png)
 
 View Create Summary
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-create-summary.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-create-summary.png)
 
 ## Configure New Virtual Machine
 
 Setup Virtual Machine Clipboard / Drag and Drop - Bidirectional
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-settings-clipboard.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-settings-clipboard.png)
 
 Setup Virtual Machine Video
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/vb-settings-video.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/vb-settings-video.png)
 
 Start Virtual Machine
 
@@ -48,69 +48,65 @@ Start Virtual Machine
 
 ## Setup Operating System
 
-CentOS 8 Language
+AlmaLinux 9 Language
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-language.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-language.png)
 
-CentOS 8 Summary
+AlmaLinux 9 Summary
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-summary.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-summary.png)
 
-CentOS 8 Root User Setup
+AlmaLinux 9 Root User Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-root.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-root.png)
 
-CentOS 8 Create User 
+AlmaLinux 9 Create User 
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-create-user.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-create-user.png)
 
-CentOS 8 Installation Drive
+AlmaLinux 9 Installation Drive
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-drive.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-drive.png)
 
-CentOS 8 Network
+AlmaLinux 9 Summary Complete
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-network.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-summary-complete.png)
 
-CentOS 8 Summary Complete
+AlmaLinux 9 Install Complete
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-summary-complete.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-complete.png)
 
-CentOS 8 Install Complete
+AlmaLinux 9 Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-install-complete.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup.png)
 
-CentOS 8 Setup
+AlmaLinux 9 Setup License
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup-license.png)
 
-CentOS 8 Setup License
+AlmaLinux 9 Setup License Accepted
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-license.png)
-
-CentOS 8 Setup License Accepted
-
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/centos8-stream-setup-accepted.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup-accepted.png)
 
 ## Configure Gnome
 
 Gnome Login
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-login.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-login.png)
 
 Gnome Initial Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-intial-setup.png))
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-intial-setup.png))
 
 Gnome Terminal
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-terminal.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-terminal.png)
 
 ## Additional Steps
 
 Login as Root and Update Packages
 ```
-sudo yum install -y 
+sudo yum upgrade -y 
 ```
 
 Install Kernel Headers and Development Packages (Required by Guest Additions)
