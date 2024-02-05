@@ -84,7 +84,7 @@ Gnome Login
 
 Gnome Initial Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-intial-setup.png))
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-intial-setup.png)
 
 Gnome Terminal
 
