@@ -84,7 +84,7 @@ Gnome Login
 
 Gnome Initial Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-intial-setup.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-initial-setup.png)
 
 Gnome Terminal
 
@@ -109,11 +109,11 @@ sudo systemctl reboot
 
 Insert Guest Additions ISO
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-cd.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-guest-additions-cd.png)
 
 Install Guest Additions
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-guest-additions-confirm.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/gnome-guest-additions-confirm.png)
 
 If You do not see the prompt above after inserting the Guest Additions ISO, run the following to mount and execute Guest Additions Installation
 ```
