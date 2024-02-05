@@ -76,18 +76,6 @@ AlmaLinux 9 Install Complete
 
 ![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-install-complete.png)
 
-AlmaLinux 9 Setup
-
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup.png)
-
-AlmaLinux 9 Setup License
-
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup-license.png)
-
-AlmaLinux 9 Setup License Accepted
-
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/almalinux9/almalinux9-setup-accepted.png)
-
 ## Configure Gnome
 
 Gnome Login
