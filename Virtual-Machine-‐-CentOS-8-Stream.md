@@ -100,7 +100,7 @@ Gnome Login
 
 Gnome Initial Setup
 
-![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-initial-setup.png)
+![image](https://raw.githubusercontent.com/jrwhetse/jrwhetse.github.io/master/images/vm/centos8-stream/gnome-intial-setup.png))
 
 Gnome Terminal
 
