@@ -157,6 +157,20 @@ Install Git
 sudo yum install git -y
 ```
 
+Install VSCode
+```
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo tee -a /etc/yum.repos.d/vscode.repo > /dev/null <<EOT
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOT
+sudo yum install -y code
+```
+
 Checkout bl-devops-vm project which has software installation scripts
 
 ```
