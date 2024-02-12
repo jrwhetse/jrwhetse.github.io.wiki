@@ -5,6 +5,7 @@
 * Install VirtualBox - https://github.com/jrwhetse/jrwhetse.github.io/wiki/VirtualBox
 
 * Download ISO - https://mirrors.almalinux.org/isos.html
+** This guide uses - https://mirrors.almalinux.org/isos/x86_64/9.3.html
 
 ## Notes
 
