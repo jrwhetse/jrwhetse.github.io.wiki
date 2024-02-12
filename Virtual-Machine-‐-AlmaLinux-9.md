@@ -4,7 +4,7 @@
 
 * Install VirtualBox - https://github.com/jrwhetse/jrwhetse.github.io/wiki/VirtualBox
 
-* Download ISO - https://www.centos.org/download/
+* Download ISO - https://mirrors.almalinux.org/isos.html
 
 ## Notes
 
